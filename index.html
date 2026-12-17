@@ -13,12 +13,13 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-title">Aller au contenu principal</a>
   <main class="page-shell">
     <div class="ambient ambient-one" aria-hidden="true"></div>
     <div class="ambient ambient-two" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="wordmark" href="#" aria-label="MI-RAP-D, accueil">
+      <a class="wordmark" href="#main-title" aria-label="MI-RAP-D, aller au début de la page">
         <span class="wordmark-symbol">M</span>
         <span class="wordmark-name">MI-RAP-D</span>
       </a>
@@ -32,9 +33,9 @@
       <h2>L'année des<br><em>résultats hors normes</em></h2>
       <p class="mission">RÉVEILLER POUR MIEUX SERVIR<br>EN JÉSUS-CHRIST</p>
 
-      <div class="countdown-panel" aria-label="Compte à rebours avant le 1er janvier 2027 à minuit">
+      <section class="countdown-panel" aria-label="Compte à rebours avant le 1er janvier 2027 à minuit">
         <p class="countdown-heading" id="countdown-label">LE GRAND JOUR APPROCHE</p>
-        <div class="countdown" id="countdown" aria-live="off">
+        <div class="countdown" id="countdown" role="timer" aria-label="Temps restant avant le 1er janvier 2027" aria-live="off">
           <div class="time-unit"><span id="days">--</span><small>JOURS</small></div>
           <span class="time-separator">:</span>
           <div class="time-unit"><span id="hours">--</span><small>HEURES</small></div>
@@ -44,10 +45,12 @@
           <div class="time-unit"><span id="seconds">--</span><small>SECONDES</small></div>
         </div>
         <p class="target-date">01 JANVIER 2027 <span>·</span> 00H00 (UTC)</p>
-      </div>
+      </section>
 
-      <p class="scripture">« Il acheva au septième jour son œuvre, qu'il avait faite. »</p>
-      <p class="reference">GENÈSE 2:2</p>
+      <blockquote class="scripture-block">
+        <p class="scripture">« Il acheva au septième jour son œuvre, qu'il avait faite. »</p>
+        <cite class="reference">GENÈSE 2:2</cite>
+      </blockquote>
     </section>
 
     <footer class="site-footer">
