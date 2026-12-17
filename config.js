@@ -7,5 +7,5 @@
  */
 window.MIRAPD_CONFIG = {
   whatsappNumber: "2250574971022",
-  siteUrl: ""
+  siteUrl: "https://mirapd.netlify.app"
 };
