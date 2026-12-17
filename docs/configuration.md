@@ -37,5 +37,6 @@ Aucune image Open Graph n'est configurée tant qu'un visuel officiel n'a pas ét
 - [ ] Laisser `demoContactEnabled: false` en production.
 - [ ] Ne renseigner `officialWhatsappNumber` et activer `officialContactValidated` qu'après validation humaine documentée.
 - [ ] Tester le CTA sur un appareil réel après déploiement.
-- [ ] Effectuer le test lecteur d'écran exigé par S2-T01 et documenter l'outil/version.
+- [x] Dérogation du responsable au test lecteur d'écran consignée le 17/12/2026 ; S2-T01 reste partiel et l'issue #2 reste ouverte.
+- [ ] Réaliser ultérieurement un test lecteur d'écran pour lever la réserve.
 - [ ] Vérifier le HTML initial et les aperçus sociaux sur la cible déployée.
