@@ -51,8 +51,12 @@
 
   async function copyText(value) {
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(value);
-      return;
+      try {
+        await navigator.clipboard.writeText(value);
+        return;
+      } catch {
+        // Continue with the legacy fallback if permission is denied or the API fails.
+      }
     }
 
     const temporary = document.createElement("textarea");
