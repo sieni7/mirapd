@@ -140,17 +140,6 @@
     });
   }
 
-  if (/^https?:\/\//.test(configuredSiteUrl)) {
-    const canonical = document.createElement("link");
-    canonical.rel = "canonical";
-    canonical.href = configuredSiteUrl;
-    document.head.appendChild(canonical);
-    const ogUrl = document.createElement("meta");
-    ogUrl.setAttribute("property", "og:url");
-    ogUrl.content = configuredSiteUrl;
-    document.head.appendChild(ogUrl);
-  }
-
   document.getElementById("year").textContent = new Date().getFullYear();
   updateCountdown();
   if (!celebrationShown) timerId = window.setInterval(updateCountdown, 1000);
