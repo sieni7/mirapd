@@ -201,3 +201,21 @@ h2 em { color: var(--gold-light); font-weight: 500; }
 @media (max-width: 420px) {
   .whatsapp-link { width: 100%; }
 }
+
+
+.share-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 650px;
+  margin: 22px auto 0;
+  padding: 16px;
+  border-top: 1px solid rgba(217,184,117,.2);
+}
+.share-panel[hidden] { display: none; }
+.share-panel .action-status { flex-basis: 100%; }
+@media (max-width: 420px) {
+  .share-panel { flex-direction: column; }
+  .share-panel > * { width: 100%; }
+}
