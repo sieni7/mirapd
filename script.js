@@ -44,6 +44,59 @@
     fields.seconds.textContent = pad(seconds);
   }
 
+  const scriptureText = document.querySelector(".scripture").textContent.trim();
+  const scriptureReference = document.querySelector(".reference").textContent.trim();
+  const scriptureToShare = `${scriptureText} — ${scriptureReference}`;
+  const scriptureStatus = document.getElementById("scripture-status");
+
+  async function copyText(value) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return;
+    }
+
+    const temporary = document.createElement("textarea");
+    temporary.value = value;
+    temporary.setAttribute("readonly", "");
+    temporary.style.position = "absolute";
+    temporary.style.left = "-9999px";
+    document.body.appendChild(temporary);
+    temporary.select();
+    const copied = document.execCommand("copy");
+    temporary.remove();
+    if (!copied) throw new Error("Clipboard unavailable");
+  }
+
+  document.getElementById("copy-scripture").addEventListener("click", async () => {
+    try {
+      await copyText(scriptureToShare);
+      scriptureStatus.textContent = "Verset et référence copiés.";
+    } catch {
+      scriptureStatus.textContent = "La copie a échoué. Sélectionnez le verset pour le copier manuellement.";
+    }
+  });
+
+  document.getElementById("share-scripture").addEventListener("click", async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Genèse 2:2 — MI-RAP-D", text: scriptureToShare });
+        scriptureStatus.textContent = "Partage lancé.";
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          scriptureStatus.textContent = "Le partage a échoué. Vous pouvez copier le verset.";
+        }
+      }
+      return;
+    }
+
+    try {
+      await copyText(scriptureToShare);
+      scriptureStatus.textContent = "Partage non disponible : verset et référence copiés.";
+    } catch {
+      scriptureStatus.textContent = "Le partage et la copie ne sont pas disponibles sur cet appareil.";
+    }
+  });
+
   document.getElementById("year").textContent = new Date().getFullYear();
   updateCountdown();
   if (!celebrationShown) timerId = window.setInterval(updateCountdown, 1000);
