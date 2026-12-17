@@ -1,42 +1,41 @@
-# Configuration de la démonstration MI-RAP-D
+# Configuration MI-RAP-D
 
-Les paramètres de démonstration sont centralisés dans **`config.js`**, à la racine du projet. Ce fichier est chargé avant `script.js`.
+Les paramètres sont centralisés dans **`config.js`**, chargé avant `script.js`.
 
-## 1. Numéro WhatsApp temporaire
+## Numéro WhatsApp de démonstration
 
-Dans `config.js`, le numéro WhatsApp temporaire fourni et autorisé pour cette démonstration est déjà renseigné. Pour le remplacer, modifier la valeur de `whatsappNumber` :
-
-```js
-whatsappNumber: "225XXXXXXXXXX"
-```
-
-Règles :
-- format international ;
-- chiffres uniquement ;
-- inclure l'indicatif pays (225 pour la Côte d'Ivoire) ;
-- ne pas mettre le signe `+`, espaces, parenthèses ou tirets.
-
-Le CTA « Nous contacter sur WhatsApp » n'est affiché que si le numéro passe la validation de format (8 à 15 chiffres). Le lien utilise `https://wa.me/` et un message prérempli ; aucun message n'est envoyé automatiquement.
-
-Pour remplacer le numéro lorsque la communauté aura un canal officiel, modifier uniquement `whatsappNumber` dans `config.js`. Pour retirer le CTA, laisser la valeur vide.
-
-## 2. URL canonique de production
-
-Le domaine de production confirmé est `https://mirapd.netlify.app`. Cette valeur est renseignée dans `config.js` et les métadonnées `canonical` / `og:url` sont également présentes directement dans `index.html` afin d'être lisibles par les robots d'indexation et de partage social.
+Le numéro de démonstration fourni par le responsable reste conservé dans `whatsappNumber`, mais son affichage est désactivé par défaut :
 
 ```js
-siteUrl: "https://mirapd.netlify.app"
+whatsappNumber: "225XXXXXXXXXX",
+demoContactEnabled: false
 ```
 
-Ne pas y mettre une URL de déploiement de prévisualisation. Cette valeur alimente les actions de partage de page ; les métadonnées `canonical` et `og:url` sont inscrites directement dans le HTML initial.
+Pour une démonstration explicitement autorisée avant l'échéance, `demoContactEnabled` peut être réglé temporairement sur `true`. L'interface indique alors clairement « démonstration temporaire » et précise que le numéro n'est pas un canal institutionnel permanent. Remettre ce paramètre à `false` avant tout déploiement public ordinaire.
 
-## 3. Image de partage social
+## Destination officielle après échéance
 
-Aucune image Open Graph n'est configurée tant qu'une image officielle MI-RAP-D n'a pas été fournie et validée. Ne pas remplacer cette absence par un logo ou visuel non approuvé.
+Le CTA après le 1er janvier 2027 UTC est indépendant du numéro de démonstration. Il reste masqué tant qu'une destination officielle distincte n'a pas été fournie et validée :
 
-## Paramètres à finaliser avant publication
+```js
+officialWhatsappNumber: "",
+officialContactValidated: false
+```
 
-- [x] Numéro WhatsApp de démonstration fourni et configuré ; vérifier le lien sur un appareil réel.
-- [x] Domaine de production confirmé ; partage de la page et URL canonique configurés.
-- [ ] Valider une image Open Graph officielle, si souhaitée.
-- [ ] Tester les liens sur mobile et ordinateur après déploiement.
+Après validation humaine, renseigner le numéro officiel au format international (chiffres uniquement) et mettre `officialContactValidated` à `true`. Ne jamais utiliser le simple contrôle syntaxique du numéro comme preuve de validation officielle. Sans ces deux conditions, aucun CTA de contact n'est affiché après l'échéance.
+
+## URL canonique
+
+Le domaine de production confirmé est `https://mirapd.netlify.app`. Il est renseigné dans `siteUrl` et dans les métadonnées HTML initiales de `index.html`. Ne pas remplacer cette valeur par une URL de prévisualisation.
+
+## Image sociale
+
+Aucune image Open Graph n'est configurée tant qu'un visuel officiel n'a pas été fourni et validé.
+
+## Vérifications avant publication
+
+- [ ] Laisser `demoContactEnabled: false` en production.
+- [ ] Ne renseigner `officialWhatsappNumber` et activer `officialContactValidated` qu'après validation humaine documentée.
+- [ ] Tester le CTA sur un appareil réel après déploiement.
+- [ ] Effectuer le test lecteur d'écran exigé par S2-T01 et documenter l'outil/version.
+- [ ] Vérifier le HTML initial et les aperçus sociaux sur la cible déployée.

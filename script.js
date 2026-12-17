@@ -106,18 +106,39 @@
   });
 
   const communityPanel = document.getElementById("community");
+  const communityTitle = document.getElementById("community-title");
+  const communityDescription = document.getElementById("community-description");
   const whatsappLink = document.getElementById("whatsapp-contact");
-  const configuredNumber = window.MIRAPD_CONFIG?.whatsappNumber || "";
-  const configuredSiteUrl = window.MIRAPD_CONFIG?.siteUrl || "";
+  const config = window.MIRAPD_CONFIG || {};
+  const isPostExpiry = Date.now() >= target;
+  const demoNumber = config.whatsappNumber || "";
+  const officialNumber = config.officialWhatsappNumber || "";
+  const demoContactEnabled = config.demoContactEnabled === true;
+  const officialContactValidated = config.officialContactValidated === true;
+  const configuredSiteUrl = config.siteUrl || "";
   const pageSharing = document.getElementById("page-sharing");
   const shareStatus = document.getElementById("share-status");
   const pageUrl = /^https?:$/.test(window.location.protocol) &&
     /^https?:\/\/[^/]+/.test(configuredSiteUrl)
     ? configuredSiteUrl
     : "";
-  if (/^\d{8,15}$/.test(configuredNumber)) {
+
+  // A demo number is never treated as an official contact destination.
+  const contactNumber = isPostExpiry
+    ? (officialContactValidated ? officialNumber : "")
+    : (demoContactEnabled ? demoNumber : "");
+  if (/^\d{8,15}$/.test(contactNumber)) {
     const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MI-RAP-D 2027.");
-    whatsappLink.href = `https://wa.me/${configuredNumber}?text=${message}`;
+    whatsappLink.href = `https://wa.me/${contactNumber}?text=${message}`;
+    if (isPostExpiry) {
+      communityTitle.textContent = "Restons en contact";
+      communityDescription.textContent = "Une question sur la vision MI-RAP-D ? Contactez notre canal officiel.";
+      whatsappLink.textContent = "Contacter MI-RAP-D sur WhatsApp";
+    } else {
+      communityTitle.textContent = "Contact WhatsApp — démonstration temporaire";
+      communityDescription.textContent = "Ce numéro est utilisé uniquement pour cette démonstration et ne constitue pas un contact institutionnel permanent.";
+      whatsappLink.textContent = "Contacter le numéro de démonstration";
+    }
     communityPanel.hidden = false;
   }
 

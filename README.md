@@ -6,7 +6,7 @@ Landing page statique et responsive présentant la vision « 2027, l'année des 
 
 - **Sprint 1 — Excellence visuelle :** terminé, audité avec le verdict indépendant **GO WITH RESERVES**, puis fusionné dans `main`.
 - **Réserve héritée :** correction du focus du lien « Aller au contenu principal », suivie dans [l'issue #2](https://github.com/sieni7/mirapd/issues/2). Elle doit être vérifiée au Sprint 2 avant d'être considérée comme levée.
-- **Sprint 2 — Engagement communautaire et partage :** implémentation fonctionnelle déposée sur `dev_sprint_2`. Le partage du verset, le partage de la page et le CTA WhatsApp de démonstration sont codés. Le domaine de production `https://mirapd.netlify.app` est confirmé et configuré dans `config.js` ainsi que dans les métadonnées HTML. Les tests navigateur/lecteur d'écran et l'audit indépendant restent à exécuter ; aucune fusion n'est autorisée sans décision explicite du responsable.
+- **Sprint 2 — Engagement communautaire et partage :** implémentation fonctionnelle déposée sur `dev_sprint_2`. Le partage du verset et de la page sont codés. Le CTA WhatsApp de démonstration est désactivé par défaut ; toute activation de démonstration est explicitement signalée, et le CTA post-échéance exige une destination officielle distincte validée. Le domaine de production `https://mirapd.netlify.app` est confirmé et configuré dans `config.js` ainsi que dans les métadonnées HTML. Les tests navigateur/lecteur d'écran et l'audit indépendant restent à exécuter ; aucune fusion n'est autorisée sans décision explicite du responsable.
 
 ## Fichiers principaux
 

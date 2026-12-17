@@ -1,7 +1,7 @@
 # Sprint 2 — Engagement communautaire et partage
 
-Branche de travail : `dev_sprint_2`  
-Branche de référence : `main`  
+Branche de travail : `dev_sprint_2`
+Branche de référence : `main`
 Objectif : transformer la landing page en point d'entrée simple vers le partage de la vision MI-RAP-D, tout en corrigeant en priorité la réserve d'accessibilité du Sprint 1.
 
 ## Principes de réalisation
@@ -9,8 +9,8 @@ Objectif : transformer la landing page en point d'entrée simple vers le partage
 - L'IA propose, les contrôles vérifient, l'humain décide.
 - Travailler exclusivement sur `dev_sprint_2`. Ne pas modifier `main` directement.
 - Découper chaque tâche en changement atomique et produire des commits Conventional Commits.
-- Ne jamais inventer de numéro WhatsApp, adresse, lien de communauté, compte social, logo ou texte institutionnel. Le numéro WhatsApp fourni explicitement par le responsable peut être utilisé temporairement pour cette démonstration uniquement.
-- Toute coordonnée, destination de CTA, formulation institutionnelle et image sociale doit être fournie ou validée par le responsable du ministère.
+- Ne jamais inventer de numéro WhatsApp, adresse, lien de communauté, compte social, logo ou texte institutionnel. Le numéro WhatsApp fourni pour la démonstration reste désactivé par défaut ; son activation temporaire exige un paramètre explicite et un libellé visible de démonstration.
+- Toute coordonnée, destination de CTA, formulation institutionnelle et image sociale doit être fournie ou validée par le responsable du ministère. La validation d'une destination officielle est distincte de la validité syntaxique d'un numéro.
 - En l'absence d'une destination officielle validée, documenter le blocage et ne pas publier de lien fictif.
 - Préserver le compte à rebours, la date cible UTC, le contenu biblique existant et l'identité bleu nuit / or / ivoire.
 
@@ -49,7 +49,7 @@ Critères d'acceptation :
 ## S2-T03 — Appel à l'action pour rejoindre ou contacter la communauté
 
 - Ajouter un CTA clair, cohérent avec la mission MI-RAP-D et non intrusif.
-- La destination doit être un canal fourni et validé par le responsable du ministère. Pour cette démonstration uniquement, le numéro WhatsApp explicitement fourni par le responsable est autorisé comme destination temporaire.
+- La destination officielle doit être fournie et validée par le responsable. Le numéro de démonstration est désactivé par défaut ; s'il est activé pour une prévisualisation explicitement autorisée, son caractère temporaire doit être indiqué dans l'interface.
 - Le libellé doit décrire honnêtement l'action réalisée.
 
 Critères d'acceptation :
@@ -82,7 +82,7 @@ Critères d'acceptation :
 - À et après l'échéance, aucune valeur négative ni intervalle inutile ne subsiste.
 - Le message post-échéance est stable au rechargement et ne se duplique pas.
 - Toute nouvelle formulation institutionnelle est approuvée.
-- Le CTA post-échéance n'apparaît que si sa destination officielle est validée.
+- Le CTA post-échéance n'apparaît que si une destination officielle distincte du numéro de démonstration est renseignée et si le paramètre explicite de validation officielle est activé.
 - Les tests couvrent juste avant, à l'instant exact et après l'échéance, ainsi qu'un rechargement après échéance.
 
 ## S2-T06 — Métadonnées de partage social (Open Graph)

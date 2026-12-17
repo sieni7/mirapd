@@ -25,7 +25,7 @@ Ne prétends jamais avoir exécuté un test, utilisé un lecteur d'écran, ouver
 
 1. S2-T01 — Correction du focus du lien d'évitement clavier (P0).
 2. S2-T02 — Partage natif, fallback de copie et partage WhatsApp.
-3. S2-T03 — CTA WhatsApp de démonstration explicitement autorisé par le responsable ; ne pas le présenter comme canal institutionnel permanent.
+3. S2-T03 — CTA WhatsApp de démonstration désactivé par défaut ; s'il est activé en prévisualisation, son libellé doit signaler explicitement la démonstration. Le CTA post-échéance exige une destination officielle distincte et une validation explicite.
 4. S2-T04 — Copie/partage du texte biblique Genèse 2:2.
 5. S2-T05 — Expérience stable après l'échéance du compte à rebours.
 6. S2-T06 — Métadonnées de partage social et Open Graph.
@@ -58,9 +58,10 @@ Ne prétends jamais avoir exécuté un test, utilisé un lecteur d'écran, ouver
 - Vérifier les noms accessibles, l'utilisation clavier et les retours annoncés aux technologies d'assistance.
 
 #### D. S2-T03 — CTA communauté/contact
-- Vérifier que la destination correspond au numéro de démonstration explicitement fourni par le responsable ; ce numéro est autorisé uniquement pour cette démo et ne vaut pas validation d'un canal institutionnel permanent.
+- Vérifier que le numéro de démonstration est désactivé par défaut et que son activation temporaire est clairement signalée dans l'interface.
 - Vérifier que le lien fonctionne, utilise HTTPS si externe et correspond au libellé.
-- Rechercher les numéros, groupes, comptes ou URL inventés ou non approuvés ; le numéro WhatsApp de démonstration explicitement communiqué est l'exception autorisée.
+- Rechercher les numéros, groupes, comptes ou URL inventés ou non approuvés ; le numéro de démonstration ne doit pas être exposé par défaut.
+- Vérifier qu'après échéance, seul un numéro officiel distinct accompagné de `officialContactValidated: true` peut afficher le CTA.
 - Le domaine de production confirmé est `https://mirapd.netlify.app` : vérifier que `siteUrl`, canonical, og:url et les liens de partage utilisent exactement ce domaine, sans URL de prévisualisation.
 
 #### E. S2-T04 — Genèse 2:2
