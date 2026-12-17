@@ -8,20 +8,28 @@
   };
   const label = document.getElementById("countdown-label");
   const countdown = document.getElementById("countdown");
+  let timerId = null;
+  let celebrationShown = false;
   const pad = value => String(value).padStart(2, "0");
+
+  function showCelebration() {
+    if (celebrationShown) return;
+    celebrationShown = true;
+    countdown.hidden = true;
+    label.textContent = "BIENVENUE EN 2027";
+    label.classList.add("celebration");
+    const message = document.createElement("p");
+    message.className = "new-year-message";
+    message.setAttribute("role", "status");
+    message.textContent = "Bonne année ! Que 2027 soit une année de résultats hors normes.";
+    countdown.insertAdjacentElement("afterend", message);
+    if (timerId !== null) window.clearInterval(timerId);
+  }
 
   function updateCountdown() {
     const remaining = target - Date.now();
-
     if (remaining <= 0) {
-      countdown.hidden = true;
-      label.textContent = "BIENVENUE EN 2027";
-      label.classList.add("celebration");
-      const message = document.createElement("p");
-      message.className = "new-year-message";
-      message.textContent = "Bonne année ! Que 2027 soit une année de résultats hors normes.";
-      countdown.insertAdjacentElement("afterend", message);
-      clearInterval(timer);
+      showCelebration();
       return;
     }
 
@@ -38,5 +46,5 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
   updateCountdown();
-  const timer = setInterval(updateCountdown, 1000);
+  if (!celebrationShown) timerId = window.setInterval(updateCountdown, 1000);
 })();
