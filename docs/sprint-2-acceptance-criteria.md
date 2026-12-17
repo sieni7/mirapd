@@ -27,7 +27,8 @@ Critères d'acceptation :
 - Après Tab puis Entrée sur le lien d'évitement, `document.activeElement` correspond à la cible principale.
 - La cible n'ajoute pas d'arrêt de tabulation avant activation du lien.
 - Le focus est visible et la tabulation suivante suit l'ordre attendu.
-- Le parcours est vérifié dans Chromium et avec un lecteur d'écran ; les outils et résultats sont consignés.
+- Le parcours clavier est vérifié dans Chromium et les résultats sont consignés.
+- **Dérogation du responsable (17/12/2026)** : le test avec lecteur d'écran est volontairement abandonné pour permettre l'avancement du sprint. Il reste explicitement non vérifié ; S2-T01 demeure partiel et l'issue #2 reste ouverte.
 - Aucun défaut console ou régression responsive n'est introduit.
 - L'issue #2 reste ouverte jusqu'à preuve de validation complète.
 
@@ -105,7 +106,8 @@ Critères d'acceptation :
 - Contrôle syntaxique JavaScript et qualité du diff.
 - Tests automatisés ou reproductibles des fonctions de partage, clipboard, compte à rebours et état post-échéance.
 - Tests responsive au minimum à 320, 360, 390, 430, 768 et 1280 px.
-- Vérification clavier complète ; test avec lecteur d'écran pour S2-T01.
+- Vérification clavier complète.
+- Test lecteur d'écran S2-T01 reporté par décision explicite du responsable le 17/12/2026 ; cette dérogation n'est pas une preuve de conformité et l'issue #2 reste ouverte.
 - Vérification des métadonnées et des liens externes.
 - Contrôle de l'absence d'erreurs console et de régressions du Sprint 1.
 - Audit indépendant selon `docs/audit-prompt-sprint-2.md`.
