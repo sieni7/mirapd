@@ -12,7 +12,9 @@ Landing page statique et responsive présentant la vision « 2027, l'année des 
 
 - `index.html` : contenu et structure de la page.
 - `style.css` : identité visuelle responsive.
-- `script.js` : compte à rebours, partage et activation conditionnelle du CTA WhatsApp.\n- `config.js` : paramètres modifiables de la démonstration (numéro WhatsApp et URL de production).\n- `docs/configuration.md` : guide pour modifier ces paramètres.
+- `script.js` : compte à rebours, partage et activation conditionnelle du CTA WhatsApp.
+- `config.js` : paramètres modifiables de la démonstration (numéro WhatsApp et URL de production).
+- `docs/configuration.md` : guide pour modifier ces paramètres.
 - `docs/sprint-1-acceptance-criteria.md` : tâches et critères du Sprint 1.
 - `docs/audit-prompt-sprint-1.md` : consignes de l'audit indépendant du Sprint 1.
 - `docs/sprint-2-acceptance-criteria.md` : tâches et critères d'acceptation du Sprint 2.
