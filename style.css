@@ -141,3 +141,36 @@ h2 em { color: var(--gold-light); font-weight: 500; }
     transition-duration: .01ms !important;
   }
 }
+
+.scripture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.action-button {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font: 600 12px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.action-button-secondary {
+  background: transparent;
+  color: var(--gold-light);
+}
+.action-button:hover { filter: brightness(1.08); }
+.action-status {
+  min-height: 1.4em;
+  margin: 9px 0 0;
+  color: var(--gold-light);
+  font-size: 12px;
+  line-height: 1.4;
+}
+@media (max-width: 420px) {
+  .scripture-actions { flex-direction: column; }
+  .action-button { width: 100%; }
+}
