@@ -22,7 +22,7 @@ Pour remplacer le numéro lorsque la communauté aura un canal officiel, modifie
 
 ## 2. URL canonique de production
 
-Le champ `siteUrl` est réservé à l'URL publique définitive :
+Le champ `siteUrl` est actuellement laissé vide car le domaine public définitif n'a pas encore été communiqué. Tant qu'il est vide, les boutons de partage de la page restent masqués et aucune URL canonique / `og:url` n'est publiée. Renseigner ce champ uniquement après confirmation du domaine de production :
 
 ```js
 siteUrl: "https://votre-domaine-officiel.example"
@@ -37,6 +37,6 @@ Aucune image Open Graph n'est configurée tant qu'une image officielle MI-RAP-D 
 ## Paramètres à finaliser avant publication
 
 - [x] Numéro WhatsApp de démonstration fourni et configuré ; vérifier le lien sur un appareil réel.
-- [ ] Confirmer le domaine de production et renseigner `siteUrl`.
+- [ ] Confirmer le domaine de production et renseigner `siteUrl` ; cela débloquera le partage de la page et l'URL canonique.
 - [ ] Valider une image Open Graph officielle, si souhaitée.
 - [ ] Tester les liens sur mobile et ordinateur après déploiement.
