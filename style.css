@@ -14,7 +14,21 @@ body {
   min-height: 100vh;
   color: var(--ivory);
   font-family: "DM Sans", sans-serif;
-  background: radial-gradient(ellipse at 50% 42%, #142e55 0%, var(--navy) 48%, var(--navy-deep) 100%);
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(35, 66, 108, .42) 0%, transparent 48%),
+    radial-gradient(ellipse at 12% 82%, rgba(217, 184, 117, .055) 0%, transparent 30%),
+    radial-gradient(ellipse at 88% 18%, rgba(105, 139, 181, .07) 0%, transparent 28%),
+    linear-gradient(145deg, #0b2144 0%, var(--navy) 48%, var(--navy-deep) 100%);
+}
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(rgba(245, 240, 229, .12) .55px, transparent .55px);
+  background-size: 7px 7px;
+  opacity: .12;
+  pointer-events: none;
+  content: "";
 }
 .page-shell {
   position: relative;
