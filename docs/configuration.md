@@ -22,10 +22,10 @@ Pour remplacer le numéro lorsque la communauté aura un canal officiel, modifie
 
 ## 2. URL canonique de production
 
-Le champ `siteUrl` est actuellement laissé vide car le domaine public définitif n'a pas encore été communiqué. Tant qu'il est vide, les boutons de partage de la page restent masqués et aucune URL canonique / `og:url` n'est publiée. Renseigner ce champ uniquement après confirmation du domaine de production :
+Le domaine de production confirmé est `https://mirapd.netlify.app`. Cette valeur est renseignée dans `config.js` et les métadonnées `canonical` / `og:url` sont également présentes directement dans `index.html` afin d'être lisibles par les robots d'indexation et de partage social.
 
 ```js
-siteUrl: "https://votre-domaine-officiel.example"
+siteUrl: "https://mirapd.netlify.app"
 ```
 
 Ne pas y mettre une URL de déploiement de prévisualisation. Une fois le domaine de production confirmé, cette valeur servira aux actions de partage et aux métadonnées `canonical` / Open Graph.
@@ -37,6 +37,6 @@ Aucune image Open Graph n'est configurée tant qu'une image officielle MI-RAP-D 
 ## Paramètres à finaliser avant publication
 
 - [x] Numéro WhatsApp de démonstration fourni et configuré ; vérifier le lien sur un appareil réel.
-- [ ] Confirmer le domaine de production et renseigner `siteUrl` ; cela débloquera le partage de la page et l'URL canonique.
+- [x] Domaine de production confirmé ; partage de la page et URL canonique configurés.
 - [ ] Valider une image Open Graph officielle, si souhaitée.
 - [ ] Tester les liens sur mobile et ordinateur après déploiement.
