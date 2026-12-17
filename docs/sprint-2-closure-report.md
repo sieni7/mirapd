@@ -13,11 +13,11 @@ Ce document prépare la revue de clôture. Il ne constitue pas un audit indépen
 
 ## 2. État Git constaté
 
-- La branche `dev_sprint_2` est en avance de 40 commits sur `main`, sans retard.
+- Au HEAD audité `7ea427c503bce6a6f788aacc845fde7b923cb95c`, `dev_sprint_2` était en avance de 44 commits sur `main`, sans retard, avec neuf fichiers modifiés.
 - Le point de divergence / base de comparaison reste le commit de Sprint 1 `76bafbaee4b0c9ddf64b8a878f9693940e8852fc`.
-- Les changements restent dans les huit fichiers suivants : `README.md`, `config.js`, `docs/audit-prompt-sprint-2.md`, `docs/configuration.md`, `docs/sprint-2-acceptance-criteria.md`, `index.html`, `script.js`, `style.css`.
-- Aucun changement de `main`, aucune fusion et aucun déploiement n'ont été effectués dans cette préparation.
-- Aucun workflow CI ni statut de contrôle n'est associé au commit vérifié à ce stade.
+- Après le correctif S2-FIX-01 (`266ca4ad509b23c4c24c852d1e85a2ccb1d8ea2d`), la branche était en avance de 45 commits et le diff portait toujours sur neuf fichiers : `README.md`, `config.js`, `docs/audit-prompt-sprint-2.md`, `docs/configuration.md`, `docs/sprint-2-acceptance-criteria.md`, `docs/sprint-2-closure-report.md`, `index.html`, `script.js`, `style.css`.
+- Ces chiffres sont explicitement rattachés aux SHA ci-dessus ; le présent commit documentaire les fera évoluer d'un commit supplémentaire.
+- Aucun changement de `main`, aucune fusion et aucun déploiement n'ont été effectués.
 
 ## 3. Matrice de clôture provisoire
 
@@ -27,7 +27,7 @@ Ce document prépare la revue de clôture. Il ne constitue pas un audit indépen
 | S2-T02 — Partage de page | **À réauditer** | Code de partage natif, WhatsApp et fallback présent. Les scénarios testés sur un commit antérieur doivent être rejoués sur le HEAD final. |
 | S2-T03 — Contact communauté | **Partiel / à réauditer** | Contact de démonstration désactivé par défaut. CTA post-échéance exige validation explicite et numéro distinct. Vérifier en exécution les états avant/après échéance. |
 | S2-T04 — Genèse 2:2 | **À réauditer** | Actions copier/partager présentes ; refaire les tests clipboard et partage sur le HEAD final. |
-| S2-T05 — Après échéance | **Code présent, régression à confirmer** | Le compte à rebours conserve la cible UTC du 01/01/2027 à 00:00. Rejouer les cas limite sur le HEAD final. |
+| S2-T05 — Après échéance | **Correction ajoutée, réaudit requis** | Le rendu du contact est recalculé à chaque tick ; le lien démo est retiré à l'échéance et le contact officiel n'apparaît que si distinct et validé. Trois scénarios de transition ont réussi dans un harness JavaScript avec DOM simulé ; une vérification indépendante reste nécessaire. |
 | S2-T06 — Métadonnées sociales | **Partiel** | Métadonnées présentes dans le HTML initial. Pas d'image sociale officielle. La production avait été observée sur l'ancien Sprint 1 lors de l'audit précédent ; vérifier le déploiement cible après publication autorisée. |
 
 ## 4. Réserves à conserver
@@ -63,3 +63,30 @@ Ce document prépare la revue de clôture. Il ne constitue pas un audit indépen
 - [ ] Déploiement de production autorisé.
 
 Aucune de ces décisions n'est présumée par ce dossier.
+
+
+## 8. Suivi des corrections après le réaudit NO GO
+
+### S2-FIX-01 — Réévaluation du CTA au passage à l'échéance
+
+Commit : `266ca4ad509b23c4c24c852d1e85a2ccb1d8ea2d` — `fix(contact): refresh destination at countdown expiry`.
+
+Le rendu du contact a été centralisé dans `renderContact(isPostExpiry)`. `updateCountdown()` appelle désormais cette fonction à chaque tick, avant le traitement de l'état de célébration. Le rendu masque d'abord le panneau et retire le lien précédent, puis n'affiche qu'une destination autorisée pour l'état temporel courant.
+
+Contrôles exécutés après le commit :
+- Compilation syntaxique JavaScript via `new Function(script.js)` : réussie.
+- Passage avant échéance avec démo activée, numéro officiel distinct et validé : le lien passe du numéro démo au numéro officiel au tick d'échéance.
+- Passage avant échéance avec démo activée et numéro officiel non validé : le lien est retiré et le panneau masqué après échéance.
+- Passage avant échéance avec démo activée et numéro officiel identique au numéro démo : le lien est retiré et le panneau masqué après échéance.
+
+Ces trois scénarios ont été exécutés dans un harness JavaScript avec DOM et horloge simulés. Il ne s'agit pas d'un test Chromium/Playwright ni d'un audit indépendant. S2-T05 ne doit donc pas être déclaré validé avant réexécution par l'auditeur sur le nouveau HEAD.
+
+### S2-FIX-02 — Cohérence des chiffres Git
+
+Le présent dossier corrige l'écart documentaire. Les chiffres sont désormais rattachés à des SHA précis afin d'éviter une valeur auto-référentielle qui changerait à chaque commit documentaire.
+
+## 9. Statut après correction
+
+Le verdict NO GO du réaudit reste le verdict historique sur le HEAD `7ea427c503bce6a6f788aacc845fde7b923cb95c`. Le correctif S2-FIX-01 est candidat à validation, mais attend un nouveau réaudit indépendant. S2-T01 demeure partiel conformément à la dérogation TalkBack ; l'issue #2 reste ouverte.
+
+Aucune clôture définitive, fusion ou publication n'est autorisée par ce suivi. La décision reste humaine.
