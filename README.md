@@ -6,13 +6,13 @@ Landing page statique et responsive présentant la vision « 2027, l'année des 
 
 - **Sprint 1 — Excellence visuelle :** terminé, audité avec le verdict indépendant **GO WITH RESERVES**, puis fusionné dans `main`.
 - **Réserve héritée :** correction du focus du lien « Aller au contenu principal », suivie dans [l'issue #2](https://github.com/sieni7/mirapd/issues/2). Elle doit être vérifiée au Sprint 2 avant d'être considérée comme levée.
-- **Sprint 2 — Engagement communautaire et partage :** préparation documentaire sur la branche `dev_sprint_2`. Les critères et le prompt d'audit sont disponibles ci-dessous. Le développement et la fusion restent soumis à validation du périmètre et à un audit indépendant.
+- **Sprint 2 — Engagement communautaire et partage :** préparation documentaire sur la branche `dev_sprint_2`. Les critères et le prompt d'audit sont disponibles ci-dessous. Le développement est en cours sur cette branche ; la fusion reste soumise à un audit indépendant et à la décision explicite du responsable.
 
 ## Fichiers principaux
 
 - `index.html` : contenu et structure de la page.
 - `style.css` : identité visuelle responsive.
-- `script.js` : compte à rebours jusqu'au 1er janvier 2027 à 00:00 UTC.
+- `script.js` : compte à rebours, partage et activation conditionnelle du CTA WhatsApp.\n- `config.js` : paramètres modifiables de la démonstration (numéro WhatsApp et URL de production).\n- `docs/configuration.md` : guide pour modifier ces paramètres.
 - `docs/sprint-1-acceptance-criteria.md` : tâches et critères du Sprint 1.
 - `docs/audit-prompt-sprint-1.md` : consignes de l'audit indépendant du Sprint 1.
 - `docs/sprint-2-acceptance-criteria.md` : tâches et critères d'acceptation du Sprint 2.
