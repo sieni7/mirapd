@@ -62,11 +62,15 @@ body::before {
 .hero { width: min(100%, 760px); margin: auto; padding: 58px 0 52px; text-align: center; }
 .eyebrow { display: flex; align-items: center; justify-content: center; gap: 11px; color: var(--gold); }
 .eyebrow span { width: 24px; height: 1px; background: var(--gold); }
-h1 { margin: 17px 0 0; color: var(--gold-light); font-family: "Playfair Display", serif; font-size: clamp(76px, 13vw, 132px); font-weight: 500; line-height: .98; letter-spacing: -.055em; }
+h1 { margin: 17px 0 0; color: var(--gold-light); font-family: "Playfair Display", Georgia, serif; font-size: clamp(72px, 13vw, 132px); font-weight: 500; line-height: .98; letter-spacing: -.055em; }
+h2 { max-width: 100%; font-size: clamp(29px, 5.2vw, 48px); text-wrap: balance; }
+.eyebrow { font-size: clamp(9px, 1.4vw, 10px); }
+.mission { font-size: clamp(9px, 1.5vw, 10px); letter-spacing: .17em; }
+.scripture { max-width: 620px; margin-right: auto; margin-left: auto; line-height: 1.65; text-wrap: pretty; }
 .gold-rule { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 21px auto 18px; }
 .gold-rule::before, .gold-rule::after { width: 42px; height: 1px; background: rgba(217,184,117,.55); content: ""; }
 .gold-rule span { width: 6px; height: 6px; border: 1px solid var(--gold); transform: rotate(45deg); }
-h2 { margin: 0; font-family: "Playfair Display", serif; font-size: clamp(30px, 5vw, 48px); font-weight: 500; line-height: 1.18; }
+h2 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(29px, 5.2vw, 48px); font-weight: 500; line-height: 1.18; text-wrap: balance; }
 h2 em { color: var(--gold-light); font-weight: 500; }
 .mission { margin: 24px 0 0; color: #d6dce6; line-height: 1.9; }
 .countdown-panel { margin: 42px auto 0; padding: 22px 24px 18px; border-top: 1px solid rgba(217,184,117,.28); border-bottom: 1px solid rgba(217,184,117,.28); background: rgba(3,13,29,.22); }
