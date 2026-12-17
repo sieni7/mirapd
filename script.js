@@ -103,8 +103,9 @@
   const configuredSiteUrl = window.MIRAPD_CONFIG?.siteUrl || "";
   const pageSharing = document.getElementById("page-sharing");
   const shareStatus = document.getElementById("share-status");
-  const pageUrl = /^https?:$/.test(window.location.protocol)
-    ? (configuredSiteUrl || window.location.href.split("#")[0])
+  const pageUrl = /^https?:$/.test(window.location.protocol) &&
+    /^https?:\/\/[^/]+/.test(configuredSiteUrl)
+    ? configuredSiteUrl
     : "";
   if (/^\d{8,15}$/.test(configuredNumber)) {
     const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MI-RAP-D 2027.");
