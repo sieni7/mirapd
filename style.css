@@ -110,7 +110,34 @@ h2 em { color: var(--gold-light); font-weight: 500; }
   .scripture { max-width: none; font-size: 15px; line-height: 1.6; }
   .site-footer { flex-direction: column; text-align: center; gap: 9px; font-size: 9px; }
 }
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  transform: translateY(-160%);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--navy-deep);
+  color: var(--ivory);
+  font-size: 14px;
+}
+.skip-link:focus { transform: translateY(0); }
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+.wordmark:focus-visible { border-radius: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   h1 { animation: reveal .9s ease-out both; }
   @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
