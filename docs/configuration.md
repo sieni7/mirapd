@@ -4,10 +4,10 @@ Les paramètres de démonstration sont centralisés dans **`config.js`**, à la 
 
 ## 1. Numéro WhatsApp temporaire
 
-Dans `config.js`, remplacer la valeur vide de `whatsappNumber` par le numéro du responsable de la démonstration :
+Dans `config.js`, le numéro WhatsApp temporaire fourni et autorisé pour cette démonstration est déjà renseigné. Pour le remplacer, modifier la valeur de `whatsappNumber` :
 
 ```js
-whatsappNumber: "2250700000000"
+whatsappNumber: "225XXXXXXXXXX"
 ```
 
 Règles :
@@ -36,7 +36,7 @@ Aucune image Open Graph n'est configurée tant qu'une image officielle MI-RAP-D 
 
 ## Paramètres à finaliser avant publication
 
-- [ ] Renseigner et vérifier le numéro WhatsApp de démonstration.
+- [x] Numéro WhatsApp de démonstration fourni et configuré ; vérifier le lien sur un appareil réel.
 - [ ] Confirmer le domaine de production et renseigner `siteUrl`.
 - [ ] Valider une image Open Graph officielle, si souhaitée.
 - [ ] Tester les liens sur mobile et ordinateur après déploiement.
