@@ -6,7 +6,7 @@ Landing page statique et responsive présentant la vision « 2027, l'année des 
 
 - **Sprint 1 — Excellence visuelle :** terminé, audité avec le verdict indépendant **GO WITH RESERVES**, puis fusionné dans `main`.
 - **Réserve héritée :** correction du focus du lien « Aller au contenu principal », suivie dans [l'issue #2](https://github.com/sieni7/mirapd/issues/2). Elle doit être vérifiée au Sprint 2 avant d'être considérée comme levée.
-- **Sprint 2 — Engagement communautaire et partage :** préparation documentaire sur la branche `dev_sprint_2`. Les critères et le prompt d'audit sont disponibles ci-dessous. Le développement est en cours sur cette branche ; la fusion reste soumise à un audit indépendant et à la décision explicite du responsable.
+- **Sprint 2 — Engagement communautaire et partage :** implémentation en cours sur `dev_sprint_2`. Le partage du verset, le CTA WhatsApp de démonstration et les commandes de partage de page conditionnées à l'URL de production sont codés. Les tests navigateur/lecteur d'écran et l'audit indépendant restent à exécuter ; la fusion attend la décision explicite du responsable.
 
 ## Fichiers principaux
 
@@ -62,5 +62,5 @@ Toute destination de CTA, image sociale et formulation qui engage le ministère 
 ## Personnalisation à prévoir
 
 - Ajouter le logo officiel de MI-RAP-D lorsqu'il sera validé.
-- Ajouter les coordonnées et le lien WhatsApp officiels validés par le ministère.
+- Remplacer le numéro WhatsApp temporaire par le canal officiel lorsqu'il sera disponible.
 - Valider la formulation de la déclaration et les textes bibliques avant publication.
