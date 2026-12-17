@@ -100,10 +100,54 @@
   const communityPanel = document.getElementById("community");
   const whatsappLink = document.getElementById("whatsapp-contact");
   const configuredNumber = window.MIRAPD_CONFIG?.whatsappNumber || "";
+  const configuredSiteUrl = window.MIRAPD_CONFIG?.siteUrl || "";
+  const pageSharing = document.getElementById("page-sharing");
+  const shareStatus = document.getElementById("share-status");
+  const pageUrl = /^https?:$/.test(window.location.protocol)
+    ? (configuredSiteUrl || window.location.href.split("#")[0])
+    : "";
   if (/^\d{8,15}$/.test(configuredNumber)) {
     const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MI-RAP-D 2027.");
     whatsappLink.href = `https://wa.me/${configuredNumber}?text=${message}`;
     communityPanel.hidden = false;
+  }
+
+  if (pageUrl) {
+    pageSharing.hidden = false;
+    document.getElementById("share-whatsapp").href =
+      `https://wa.me/?text=${encodeURIComponent("Découvre la vision MI-RAP-D pour 2027 : " + pageUrl)}`;
+    document.getElementById("share-page").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "MI-RAP-D | 2027, l'année des résultats hors normes",
+            text: "Réveiller pour mieux servir en Jésus-Christ.",
+            url: pageUrl
+          });
+          shareStatus.textContent = "Partage lancé.";
+        } catch (error) {
+          if (error.name !== "AbortError") shareStatus.textContent = "Le partage a échoué.";
+        }
+      } else {
+        try {
+          await copyText(pageUrl);
+          shareStatus.textContent = "Lien de la page copié.";
+        } catch {
+          shareStatus.textContent = "Impossible de copier le lien sur cet appareil.";
+        }
+      }
+    });
+  }
+
+  if (/^https?:\/\//.test(configuredSiteUrl)) {
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = configuredSiteUrl;
+    document.head.appendChild(canonical);
+    const ogUrl = document.createElement("meta");
+    ogUrl.setAttribute("property", "og:url");
+    ogUrl.content = configuredSiteUrl;
+    document.head.appendChild(ogUrl);
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
