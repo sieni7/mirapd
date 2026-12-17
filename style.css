@@ -51,7 +51,9 @@ body::before {
 .ambient-one { width: 420px; height: 420px; top: 12%; left: -310px; border: 1px solid rgba(217,184,117,.09); box-shadow: 0 0 0 34px rgba(217,184,117,.018), 0 0 0 68px rgba(217,184,117,.014); }
 .ambient-two { width: 520px; height: 520px; right: -390px; bottom: -260px; border: 1px solid rgba(217,184,117,.12); box-shadow: 0 0 0 42px rgba(217,184,117,.018); }
 .site-header, .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-.site-header { width: min(100%, 1180px); margin: 0 auto; }
+.site-header { width: min(100%, 1180px); margin: 0 auto; flex-wrap: wrap; }
+.wordmark { flex: 0 0 auto; }
+.header-note { margin-left: auto; text-wrap: balance; }
 .wordmark { display: inline-flex; align-items: center; gap: 11px; color: var(--ivory); text-decoration: none; }
 .wordmark-symbol { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--gold); color: var(--gold-light); font-family: "Playfair Display", serif; font-size: 21px; }
 .wordmark-name { font-size: 13px; font-weight: 700; letter-spacing: .2em; }
@@ -92,7 +94,10 @@ h2 em { color: var(--gold-light); font-weight: 500; }
 @media (max-width: 560px) {
   .page-shell { padding: 22px 20px 20px; }
   .page-shell::before { inset: 10px; }
-  .header-note { max-width: 120px; text-align: right; font-size: 8px; line-height: 1.6; }
+  .site-header { gap: 10px; }
+  .wordmark { gap: 8px; }
+  .wordmark-name { font-size: 11px; letter-spacing: .16em; }
+  .header-note { max-width: 116px; text-align: right; font-size: 8px; line-height: 1.55; letter-spacing: .14em; }
   .hero { padding: 54px 0 48px; }
   .countdown-panel { margin-top: 34px; padding: 20px 10px 17px; }
   .countdown { gap: 6px; }
