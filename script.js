@@ -124,8 +124,9 @@
     : "";
 
   // A demo number is never treated as an official contact destination.
+  const hasDistinctOfficialNumber = Boolean(officialNumber) && officialNumber !== demoNumber;
   const contactNumber = isPostExpiry
-    ? (officialContactValidated ? officialNumber : "")
+    ? (officialContactValidated && hasDistinctOfficialNumber ? officialNumber : "")
     : (demoContactEnabled ? demoNumber : "");
   if (/^\d{8,15}$/.test(contactNumber)) {
     const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MI-RAP-D 2027.");
