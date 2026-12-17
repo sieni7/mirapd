@@ -174,3 +174,30 @@ h2 em { color: var(--gold-light); font-weight: 500; }
   .scripture-actions { flex-direction: column; }
   .action-button { width: 100%; }
 }
+
+
+.community-panel {
+  max-width: 650px;
+  margin: 28px auto 0;
+  padding: 22px;
+  border: 1px solid rgba(217,184,117,.28);
+  background: rgba(3,13,29,.22);
+  text-align: center;
+}
+.community-panel[hidden] { display: none; }
+.community-panel h2 { font-size: clamp(22px, 4vw, 30px); }
+.community-panel p {
+  margin: 12px 0 18px;
+  color: #d6dce6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+@media (max-width: 420px) {
+  .whatsapp-link { width: 100%; }
+}
