@@ -46,8 +46,9 @@ Ne prétends jamais avoir exécuté un test, utilisé un lecteur d'écran, ouver
 - Contrôler `document.activeElement` après activation.
 - Vérifier que la cible n'ajoute pas un arrêt de tabulation avant activation.
 - Vérifier la visibilité du focus et la reprise logique de la tabulation.
-- Tester avec un lecteur d'écran réel si disponible et nommer le lecteur / navigateur / version.
-- Ne pas déclarer la dette levée si le transfert de focus ou le test demandé n'est pas vérifié.
+- Le responsable a explicitement décidé le 17/12/2026 de ne pas réaliser le test TalkBack/lecteur d'écran pour ce sprint. Ne pas le simuler ni le présenter comme réussi.
+- Classer S2-T01 **partiel** : test clavier Chromium documenté, test lecteur d'écran non réalisé par dérogation.
+- Maintenir l'issue #2 ouverte ; cette dérogation autorise la poursuite du sprint mais ne vaut pas validation d'accessibilité complète.
 
 #### C. S2-T02 — Partage
 - Tester API Web Share disponible et indisponible.
