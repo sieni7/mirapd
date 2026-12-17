@@ -51,7 +51,7 @@ Ne prétends jamais avoir exécuté un test, utilisé un lecteur d'écran, ouver
 
 #### C. S2-T02 — Partage
 - Tester API Web Share disponible et indisponible.
-- Tester annulation et rejet de l'API sans faux message de succès.
+- Tester annulation de l'API (aucune copie intempestive) et rejet de l'API (fallback clipboard avec retour explicite), sans faux message de succès.
 - Vérifier le fallback clipboard, y compris permission refusée / API indisponible.
 - Vérifier que le lien WhatsApp et son texte sont encodés correctement (espaces, accents, esperluettes, URL).
 - Confirmer qu'aucun partage ni envoi n'est déclenché sans action explicite de l'utilisateur.
@@ -61,7 +61,7 @@ Ne prétends jamais avoir exécuté un test, utilisé un lecteur d'écran, ouver
 - Vérifier que la destination correspond au numéro de démonstration explicitement fourni par le responsable ; ce numéro est autorisé uniquement pour cette démo et ne vaut pas validation d'un canal institutionnel permanent.
 - Vérifier que le lien fonctionne, utilise HTTPS si externe et correspond au libellé.
 - Rechercher les numéros, groupes, comptes ou URL inventés ou non approuvés ; le numéro WhatsApp de démonstration explicitement communiqué est l'exception autorisée.
-- Le domaine de production n'a pas encore été communiqué : vérifier que le partage de page et les métadonnées canonical / og:url restent bloqués tant que `siteUrl` est vide. Ne pas substituer une URL de prévisualisation.
+- Le domaine de production confirmé est `https://mirapd.netlify.app` : vérifier que `siteUrl`, canonical, og:url et les liens de partage utilisent exactement ce domaine, sans URL de prévisualisation.
 
 #### E. S2-T04 — Genèse 2:2
 - Comparer le texte affiché et copié à la version de référence présente dans le projet.

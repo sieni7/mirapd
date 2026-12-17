@@ -114,7 +114,7 @@ Critères d'acceptation :
 
 - Destination officielle du CTA communauté/contact.
 - Formulation finale du CTA et du message post-échéance.
-- URL canonique du domaine de production.
+- URL canonique du domaine de production : `https://mirapd.netlify.app` (confirmée et configurée).
 - Image Open Graph officielle, si une image doit être publiée.
 
 ## Hors périmètre

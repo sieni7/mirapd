@@ -82,8 +82,12 @@
         await navigator.share({ title: "Genèse 2:2 — MI-RAP-D", text: scriptureToShare });
         scriptureStatus.textContent = "Partage lancé.";
       } catch (error) {
-        if (error.name !== "AbortError") {
-          scriptureStatus.textContent = "Le partage a échoué. Vous pouvez copier le verset.";
+        if (error.name === "AbortError") return;
+        try {
+          await copyText(scriptureToShare);
+          scriptureStatus.textContent = "Le partage a échoué : verset et référence copiés à la place.";
+        } catch {
+          scriptureStatus.textContent = "Le partage et la copie ne sont pas disponibles sur cet appareil.";
         }
       }
       return;
@@ -127,7 +131,13 @@
           });
           shareStatus.textContent = "Partage lancé.";
         } catch (error) {
-          if (error.name !== "AbortError") shareStatus.textContent = "Le partage a échoué.";
+          if (error.name === "AbortError") return;
+          try {
+            await copyText(pageUrl);
+            shareStatus.textContent = "Le partage a échoué : lien de la page copié à la place.";
+          } catch {
+            shareStatus.textContent = "Le partage et la copie du lien ont échoué.";
+          }
         }
       } else {
         try {

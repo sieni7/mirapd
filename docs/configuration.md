@@ -28,7 +28,7 @@ Le domaine de production confirmé est `https://mirapd.netlify.app`. Cette valeu
 siteUrl: "https://mirapd.netlify.app"
 ```
 
-Ne pas y mettre une URL de déploiement de prévisualisation. Une fois le domaine de production confirmé, cette valeur servira aux actions de partage et aux métadonnées `canonical` / Open Graph.
+Ne pas y mettre une URL de déploiement de prévisualisation. Cette valeur alimente les actions de partage de page ; les métadonnées `canonical` et `og:url` sont inscrites directement dans le HTML initial.
 
 ## 3. Image de partage social
 
