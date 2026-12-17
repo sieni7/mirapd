@@ -6,7 +6,7 @@ Landing page statique et responsive présentant la vision « 2027, l'année des 
 
 - **Sprint 1 — Excellence visuelle :** terminé, audité avec le verdict indépendant **GO WITH RESERVES**, puis fusionné dans `main`.
 - **Réserve héritée :** correction du focus du lien « Aller au contenu principal », suivie dans [l'issue #2](https://github.com/sieni7/mirapd/issues/2). Elle doit être vérifiée au Sprint 2 avant d'être considérée comme levée.
-- **Sprint 2 — Engagement communautaire et partage :** implémentation en cours sur `dev_sprint_2`. Le partage du verset, le CTA WhatsApp de démonstration et les commandes de partage de page conditionnées à l'URL de production sont codés. Les tests navigateur/lecteur d'écran et l'audit indépendant restent à exécuter ; la fusion attend la décision explicite du responsable.
+- **Sprint 2 — Engagement communautaire et partage :** implémentation fonctionnelle déposée sur `dev_sprint_2`. Le partage du verset et le CTA WhatsApp de démonstration sont codés. Le partage de la page et l'URL canonique restent conditionnés à la confirmation du domaine de production. Les tests navigateur/lecteur d'écran et l'audit indépendant restent à exécuter ; aucune fusion n'est autorisée sans décision explicite du responsable.
 
 ## Fichiers principaux
 
