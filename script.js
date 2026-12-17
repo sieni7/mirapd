@@ -97,6 +97,15 @@
     }
   });
 
+  const communityPanel = document.getElementById("community");
+  const whatsappLink = document.getElementById("whatsapp-contact");
+  const configuredNumber = window.MIRAPD_CONFIG?.whatsappNumber || "";
+  if (/^\d{8,15}$/.test(configuredNumber)) {
+    const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MI-RAP-D 2027.");
+    whatsappLink.href = `https://wa.me/${configuredNumber}?text=${message}`;
+    communityPanel.hidden = false;
+  }
+
   document.getElementById("year").textContent = new Date().getFullYear();
   updateCountdown();
   if (!celebrationShown) timerId = window.setInterval(updateCountdown, 1000);
