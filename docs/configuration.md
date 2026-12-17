@@ -1,0 +1,42 @@
+# Configuration de la démonstration MI-RAP-D
+
+Les paramètres de démonstration sont centralisés dans **`config.js`**, à la racine du projet. Ce fichier est chargé avant `script.js`.
+
+## 1. Numéro WhatsApp temporaire
+
+Dans `config.js`, remplacer la valeur vide de `whatsappNumber` par le numéro du responsable de la démonstration :
+
+```js
+whatsappNumber: "2250700000000"
+```
+
+Règles :
+- format international ;
+- chiffres uniquement ;
+- inclure l'indicatif pays (225 pour la Côte d'Ivoire) ;
+- ne pas mettre le signe `+`, espaces, parenthèses ou tirets.
+
+Le CTA « Nous contacter sur WhatsApp » n'est affiché que si le numéro passe la validation de format (8 à 15 chiffres). Le lien utilise `https://wa.me/` et un message prérempli ; aucun message n'est envoyé automatiquement.
+
+Pour remplacer le numéro lorsque la communauté aura un canal officiel, modifier uniquement `whatsappNumber` dans `config.js`. Pour retirer le CTA, laisser la valeur vide.
+
+## 2. URL canonique de production
+
+Le champ `siteUrl` est réservé à l'URL publique définitive :
+
+```js
+siteUrl: "https://votre-domaine-officiel.example"
+```
+
+Ne pas y mettre une URL de déploiement de prévisualisation. Une fois le domaine de production confirmé, cette valeur servira aux actions de partage et aux métadonnées `canonical` / Open Graph.
+
+## 3. Image de partage social
+
+Aucune image Open Graph n'est configurée tant qu'une image officielle MI-RAP-D n'a pas été fournie et validée. Ne pas remplacer cette absence par un logo ou visuel non approuvé.
+
+## Paramètres à finaliser avant publication
+
+- [ ] Renseigner et vérifier le numéro WhatsApp de démonstration.
+- [ ] Confirmer le domaine de production et renseigner `siteUrl`.
+- [ ] Valider une image Open Graph officielle, si souhaitée.
+- [ ] Tester les liens sur mobile et ordinateur après déploiement.
