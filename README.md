@@ -51,7 +51,7 @@ Principe de gouvernance : **l'IA propose, les contrôles vérifient, l'humain d�
 ## Prérequis de validation institutionnelle
 
 Ne pas inventer ni publier :
-- numéro WhatsApp ou coordonnées ;
+- numéro WhatsApp ou coordonnées non fournis / non validés (exception : numéro explicitement fourni pour la démonstration temporaire) ;
 - lien de groupe ou communauté ;
 - formulaire ou compte de réseau social ;
 - logo ou image institutionnelle ;
