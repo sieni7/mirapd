@@ -6,5 +6,5 @@
  * Ce fichier est volontairement séparé pour faciliter la mise à jour.
  */
 window.MIRAPD_CONFIG = {
-  whatsappNumber: "",\n  siteUrl: ""
+  whatsappNumber: "2250574971022",\n  siteUrl: ""
 };
