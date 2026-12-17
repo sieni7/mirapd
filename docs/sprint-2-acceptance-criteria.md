@@ -9,7 +9,7 @@ Objectif : transformer la landing page en point d'entrée simple vers le partage
 - L'IA propose, les contrôles vérifient, l'humain décide.
 - Travailler exclusivement sur `dev_sprint_2`. Ne pas modifier `main` directement.
 - Découper chaque tâche en changement atomique et produire des commits Conventional Commits.
-- Ne jamais inventer de numéro WhatsApp, adresse, lien de communauté, compte social, logo ou texte institutionnel.
+- Ne jamais inventer de numéro WhatsApp, adresse, lien de communauté, compte social, logo ou texte institutionnel. Le numéro WhatsApp fourni explicitement par le responsable peut être utilisé temporairement pour cette démonstration uniquement.
 - Toute coordonnée, destination de CTA, formulation institutionnelle et image sociale doit être fournie ou validée par le responsable du ministère.
 - En l'absence d'une destination officielle validée, documenter le blocage et ne pas publier de lien fictif.
 - Préserver le compte à rebours, la date cible UTC, le contenu biblique existant et l'identité bleu nuit / or / ivoire.
@@ -49,14 +49,14 @@ Critères d'acceptation :
 ## S2-T03 — Appel à l'action pour rejoindre ou contacter la communauté
 
 - Ajouter un CTA clair, cohérent avec la mission MI-RAP-D et non intrusif.
-- La destination doit être un canal officiel fourni et validé par le responsable du ministère (groupe, communauté, formulaire ou page de contact).
+- La destination doit être un canal fourni et validé par le responsable du ministère. Pour cette démonstration uniquement, le numéro WhatsApp explicitement fourni par le responsable est autorisé comme destination temporaire.
 - Le libellé doit décrire honnêtement l'action réalisée.
 
 Critères d'acceptation :
-- Le CTA et son texte sont approuvés avant publication.
+- Le CTA et son texte sont approuvés avant publication. Le numéro WhatsApp temporaire est celui fourni explicitement par le responsable pour la démo ; il ne doit pas être présenté comme numéro institutionnel permanent.
 - Le lien cible est officiel, vérifié, sécurisé (HTTPS si externe) et fonctionne.
 - L'ouverture dans un nouvel onglet, si utilisée, est sécurisée et annoncée de manière appropriée.
-- Aucun numéro, groupe, formulaire ou compte social n'est créé ou supposé par le développeur.
+- Aucun numéro, groupe, formulaire ou compte social n'est créé ou supposé par le développeur. Le numéro de démonstration fourni par le responsable constitue une exception explicite et temporaire.
 - Si la destination n'est pas encore validée, le CTA reste non publié et le prérequis est consigné.
 
 ## S2-T04 — Action copier / partager Genèse 2:2
