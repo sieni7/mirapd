@@ -1,7 +1,7 @@
 # Sprint 3 — Finition visuelle et préparation à la diffusion
 
 ## Objectif
-Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle identité visuelle, lisible sur mobile et prête pour une diffusion contrôlée. Le sprint reste isolé sur `dev_sprint_3`.
+Amener la landing MIRAPD à un niveau de finition cohérent avec la nouvelle identité visuelle, lisible sur mobile et prête pour une diffusion contrôlée. Le sprint reste isolé sur `dev_sprint_3`.
 
 ## Gouvernance et périmètre
 - L'IA propose, les contrôles vérifient, l'humain décide.
@@ -49,7 +49,7 @@ Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle i
 
 ### S3-T07 — Performance et robustesse
 - [x] Supprimer la dépendance aux polices Google distantes ; utiliser les polices de repli système.
-- [ ] Vérifier le poids des images et les dimensions explicites (asset 2027 non intégré).
+- [ ] Vérifier le poids des images et les dimensions explicites (dimensions intrinsèques 1672 × 941 déclarées dans le HTML ; poids du fichier à mesurer).
 - [ ] Contrôler les erreurs console et les ressources manquantes dans un navigateur.
 - [x] Préserver le fonctionnement statique sans étape de compilation.
 
@@ -64,7 +64,7 @@ Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle i
 - [ ] Vérifier le compte à rebours, le partage, le verset et les CTA conditionnels.
 - [ ] Vérifier navigation clavier, focus visible et réduction des animations.
 - [ ] Tester les principaux formats responsive.
-- [ ] Consigner les tests non exécutés et les réserves.
+- [x] Consigner les contrôles statiques effectués et les tests non exécutés (voir bilan ci-dessous).
 
 ### S3-T10 — Documentation et clôture
 - [ ] Mettre à jour README et guide de configuration si nécessaire.
@@ -77,3 +77,24 @@ S3-T01, S3-T02, S3-T04, S3-T05, S3-T07, S3-T08, S3-T09, S3-T10. S3-T03 dépend d
 
 ## Définition de terminé
 Une tâche est terminée uniquement si ses critères sont vérifiés, son changement est commité avec un message Conventional Commit et les éventuelles limites sont documentées. Aucun statut de test ne doit être déclaré sans preuve.
+
+
+## Bilan de recette partielle — 18 décembre 2026
+
+### Contrôles statiques effectués
+- [x] Vérification du code source du compte à rebours : cible `2027-01-01T00:00:00+00:00` et calcul de progression entre les bornes UTC 2026/2027.
+- [x] Vérification de la configuration WhatsApp : numéro de démonstration désactivé, numéro officiel vide et non validé.
+- [x] Vérification des conditions d'affichage des panneaux de partage et de contact dans le code.
+- [x] Harmonisation du nom MIRAPD dans les métadonnées et les textes de partage ; retrait du slogan des métadonnées.
+- [x] Ajout d'un repli textuel si l'image de vision ne se charge pas et déclaration de ses dimensions intrinsèques (1672 × 941).
+- [x] Vérification de la présence du QR vectoriel et de sa destination documentée.
+
+### Contrôles non exécutés
+- [ ] Rendu réel dans un navigateur et inspection de l'image/transparence.
+- [ ] Tailles 320, 375, 768, 1024 et 1440 px ; vérification des débordements.
+- [ ] Parcours clavier réel, focus et préférence de réduction des animations.
+- [ ] Tests navigateur du compte à rebours, du partage natif, du presse-papiers et du CTA.
+- [ ] Erreurs console, réseau, poids réel des images et performance.
+- [ ] Scan QR sur téléphone et épreuve d'impression.
+
+**Statut S3-T09 : PARTIEL — non validé.** Les contrôles de source ne remplacent pas une recette navigateur ou appareil physique. Aucun GO de recette n'est prononcé à ce stade.
