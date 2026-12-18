@@ -12,6 +12,43 @@
   let celebrationShown = false;
   const pad = value => String(value).padStart(2, "0");
 
+  const communityPanel = document.getElementById("community");
+  const communityTitle = document.getElementById("community-title");
+  const communityDescription = document.getElementById("community-description");
+  const whatsappLink = document.getElementById("whatsapp-contact");
+  const config = window.MIRAPD_CONFIG || {};
+  const demoNumber = config.whatsappNumber || "";
+  const officialNumber = config.officialWhatsappNumber || "";
+  const demoContactEnabled = config.demoContactEnabled === true;
+  const officialContactValidated = config.officialContactValidated === true;
+  const hasDistinctOfficialNumber = Boolean(officialNumber) && officialNumber !== demoNumber;
+
+  // Recalcule et applique la destination à chaque état temporel, y compris au tick d'échéance.
+  function renderContact(isPostExpiry) {
+    const contactNumber = isPostExpiry
+      ? (officialContactValidated && hasDistinctOfficialNumber ? officialNumber : "")
+      : (demoContactEnabled ? demoNumber : "");
+
+    communityPanel.hidden = true;
+    whatsappLink.removeAttribute("href");
+
+    if (!/^\d{8,15}$/.test(contactNumber)) return;
+
+    const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MI-RAP-D 2027.");
+    whatsappLink.href = `https://wa.me/${contactNumber}?text=${message}`;
+
+    if (isPostExpiry) {
+      communityTitle.textContent = "Restons en contact";
+      communityDescription.textContent = "Une question sur la vision MI-RAP-D ? Contactez notre canal officiel.";
+      whatsappLink.textContent = "Contacter MI-RAP-D sur WhatsApp";
+    } else {
+      communityTitle.textContent = "Contact WhatsApp — démonstration temporaire";
+      communityDescription.textContent = "Ce numéro est utilisé uniquement pour cette démonstration et ne constitue pas un contact institutionnel permanent.";
+      whatsappLink.textContent = "Contacter le numéro de démonstration";
+    }
+    communityPanel.hidden = false;
+  }
+
   function showCelebration() {
     if (celebrationShown) return;
     celebrationShown = true;
@@ -28,6 +65,8 @@
 
   function updateCountdown() {
     const remaining = target - Date.now();
+    renderContact(remaining <= 0);
+
     if (remaining <= 0) {
       showCelebration();
       return;
@@ -42,6 +81,108 @@
     fields.hours.textContent = pad(hours);
     fields.minutes.textContent = pad(minutes);
     fields.seconds.textContent = pad(seconds);
+  }
+
+  const scriptureText = document.querySelector(".scripture").textContent.trim();
+  const scriptureReference = document.querySelector(".reference").textContent.trim();
+  const scriptureToShare = `${scriptureText} — ${scriptureReference}`;
+  const scriptureStatus = document.getElementById("scripture-status");
+
+  async function copyText(value) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(value);
+        return;
+      } catch {
+        // Continue with the legacy fallback if permission is denied or the API fails.
+      }
+    }
+
+    const temporary = document.createElement("textarea");
+    temporary.value = value;
+    temporary.setAttribute("readonly", "");
+    temporary.style.position = "absolute";
+    temporary.style.left = "-9999px";
+    document.body.appendChild(temporary);
+    temporary.select();
+    const copied = document.execCommand("copy");
+    temporary.remove();
+    if (!copied) throw new Error("Clipboard unavailable");
+  }
+
+  document.getElementById("copy-scripture").addEventListener("click", async () => {
+    try {
+      await copyText(scriptureToShare);
+      scriptureStatus.textContent = "Verset et référence copiés.";
+    } catch {
+      scriptureStatus.textContent = "La copie a échoué. Sélectionnez le verset pour le copier manuellement.";
+    }
+  });
+
+  document.getElementById("share-scripture").addEventListener("click", async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Genèse 2:2 — MI-RAP-D", text: scriptureToShare });
+        scriptureStatus.textContent = "Partage lancé.";
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        try {
+          await copyText(scriptureToShare);
+          scriptureStatus.textContent = "Le partage a échoué : verset et référence copiés à la place.";
+        } catch {
+          scriptureStatus.textContent = "Le partage et la copie ne sont pas disponibles sur cet appareil.";
+        }
+      }
+      return;
+    }
+
+    try {
+      await copyText(scriptureToShare);
+      scriptureStatus.textContent = "Partage non disponible : verset et référence copiés.";
+    } catch {
+      scriptureStatus.textContent = "Le partage et la copie ne sont pas disponibles sur cet appareil.";
+    }
+  });
+
+  const configuredSiteUrl = config.siteUrl || "";
+  const pageSharing = document.getElementById("page-sharing");
+  const shareStatus = document.getElementById("share-status");
+  const pageUrl = /^https?:$/.test(window.location.protocol) &&
+    /^https?:\/\/[^/]+/.test(configuredSiteUrl)
+    ? configuredSiteUrl
+    : "";
+
+  if (pageUrl) {
+    pageSharing.hidden = false;
+    document.getElementById("share-whatsapp").href =
+      `https://wa.me/?text=${encodeURIComponent("Découvre la vision MI-RAP-D pour 2027 : " + pageUrl)}`;
+    document.getElementById("share-page").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "MI-RAP-D | 2027, l'année des résultats hors normes",
+            text: "Réveiller pour mieux servir en Jésus-Christ.",
+            url: pageUrl
+          });
+          shareStatus.textContent = "Partage lancé.";
+        } catch (error) {
+          if (error.name === "AbortError") return;
+          try {
+            await copyText(pageUrl);
+            shareStatus.textContent = "Le partage a échoué : lien de la page copié à la place.";
+          } catch {
+            shareStatus.textContent = "Le partage et la copie du lien ont échoué.";
+          }
+        }
+      } else {
+        try {
+          await copyText(pageUrl);
+          shareStatus.textContent = "Lien de la page copié.";
+        } catch {
+          shareStatus.textContent = "Impossible de copier le lien sur cet appareil.";
+        }
+      }
+    });
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
