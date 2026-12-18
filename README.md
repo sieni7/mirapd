@@ -1,4 +1,4 @@
-# MI-RAP-D — Vision 2027
+# MIRAPD — Vision 2027
 
 Landing page statique et responsive présentant la vision « 2027, l'année des résultats hors normes », avec un compte à rebours en temps réel et des contenus destinés à faire connaître la vision du ministère.
 
@@ -65,6 +65,6 @@ Toute destination de CTA, image sociale et formulation qui engage le ministère 
 
 ## Personnalisation à prévoir
 
-- Ajouter le logo officiel de MI-RAP-D lorsqu'il sera validé.
+- Ajouter le logo officiel de MIRAPD lorsqu'il sera validé.
 - Remplacer le numéro WhatsApp temporaire par le canal officiel lorsqu'il sera disponible.
 - Valider la formulation de la déclaration et les textes bibliques avant publication.
