@@ -1,15 +1,15 @@
 # Sprint 2 — Dossier de préparation à la clôture
 
-Date de préparation : 17 décembre 2026  
-Branche : `dev_sprint_2`  
-Branche de référence : `main`  
-Responsable de décision : responsable MI-RAP-D
+- Date de mise à jour : 18 décembre 2026
+- Branche : `dev_sprint_2`
+- Branche de référence : `main`
+- Responsable de décision : responsable MI-RAP-D
 
 ## 1. Objet et statut
 
 Ce document prépare la revue de clôture. Il ne constitue pas un audit indépendant, une validation de mise en production, ni une autorisation de fusion.
 
-**Statut : clôture en attente de réaudit final et de décision humaine.**
+**Statut : GO WITH RESERVES — réaudit indépendant favorable sur le commit `ce426197b7dba84b7459a49db87722c7b219691d`, sous réserve des points documentés ci-dessous et d'une décision humaine distincte pour la clôture, la fusion et le déploiement.**
 
 ## 2. État Git constaté
 
@@ -24,10 +24,10 @@ Ce document prépare la revue de clôture. Il ne constitue pas un audit indépen
 | Tâche | État provisoire | Éléments et réserves |
 |---|---|---|
 | S2-T01 — Lien d'évitement | **Partiel** | Un audit précédent a vérifié le parcours clavier Chromium. Test lecteur d'écran abandonné par décision du responsable le 17/12/2026. Issue #2 maintenue ouverte. |
-| S2-T02 — Partage de page | **À réauditer** | Code de partage natif, WhatsApp et fallback présent. Les scénarios testés sur un commit antérieur doivent être rejoués sur le HEAD final. |
-| S2-T03 — Contact communauté | **Partiel / à réauditer** | Contact de démonstration désactivé par défaut. CTA post-échéance exige validation explicite et numéro distinct. Vérifier en exécution les états avant/après échéance. |
-| S2-T04 — Genèse 2:2 | **À réauditer** | Actions copier/partager présentes ; refaire les tests clipboard et partage sur le HEAD final. |
-| S2-T05 — Après échéance | **Correction ajoutée, réaudit requis** | Le rendu du contact est recalculé à chaque tick ; le lien démo est retiré à l'échéance et le contact officiel n'apparaît que si distinct et validé. Trois scénarios de transition ont réussi dans un harness JavaScript avec DOM simulé ; une vérification indépendante reste nécessaire. |
+| S2-T02 — Partage de page | **Partiel** | Tests navigateur favorables sur les scénarios simulés ; le partage avec une application externe réelle n'a pas été vérifié. |
+| S2-T03 — Contact communauté | **Partiel** | Les règles de destination sont vérifiées en navigateur ; aucun numéro officiel n'est configuré. |
+| S2-T04 — Genèse 2:2 | **Satisfait dans les scénarios testés** | Copie/partage vérifiés dans les scénarios de test ; les permissions réelles du presse-papiers et une application externe restent hors périmètre. |
+| S2-T05 — Après échéance | **Satisfait dans les scénarios navigateur testés** | La transition à minuit sans rechargement a été vérifiée dans Chromium ; destination officielle affichée uniquement si validée et distincte, sinon CTA masqué. |
 | S2-T06 — Métadonnées sociales | **Partiel** | Métadonnées présentes dans le HTML initial. Pas d'image sociale officielle. La production avait été observée sur l'ancien Sprint 1 lors de l'audit précédent ; vérifier le déploiement cible après publication autorisée. |
 
 ## 4. Réserves à conserver
@@ -40,15 +40,15 @@ Ce document prépare la revue de clôture. Il ne constitue pas un audit indépen
 
 ## 5. Contrôles à effectuer pour la clôture
 
-- [ ] Réaudit indépendant du HEAD final de `dev_sprint_2`, sans modification du dépôt.
-- [ ] Rejouer les scénarios Web Share (disponible, indisponible, annulation, rejet) et Clipboard.
-- [ ] Rejouer les scénarios compte à rebours avant, à et après l'échéance, puis après rechargement.
-- [ ] Vérifier le masquage par défaut du CTA et les conditions de contact officiel distinct.
-- [ ] Vérifier le HTML initial, les URL canonical / Open Graph et les liens de partage.
-- [ ] Vérifier les largeurs responsive et les erreurs console sur le HEAD final.
-- [ ] Vérifier l'état de la preview Netlify ; ne pas confondre preview de branche et domaine de production.
-- [ ] Publier le rapport d'audit et obtenir le verdict.
-- [ ] Présenter le bilan au responsable pour décision explicite.
+- [x] Réaudit indépendant en lecture seule du HEAD `ce426197b7dba84b7459a49db87722c7b219691d` : verdict **GO WITH RESERVES**.
+- [x] Scénarios Web Share et Clipboard examinés ; tests d'intégration avec applications externes et permissions système non réalisés.
+- [x] Scénarios du compte à rebours avant, à et après l'échéance, y compris transition sans rechargement, vérifiés en Chromium.
+- [x] Masquage par défaut du CTA et conditions de destination officielle distincte vérifiés.
+- [x] HTML initial, métadonnées canonical / Open Graph et liens de partage examinés ; image sociale officielle toujours absente.
+- [x] Responsive vérifié aux largeurs 320, 375, 768, 1024, 1280 px et autres tailles du protocole ; aucun débordement horizontal signalé.
+- [x] Domaine de production examiné : `https://mirapd.netlify.app` sert encore Sprint 1 ; aucune publication Sprint 2 n'est annoncée.
+- [x] Verdict indépendant reçu : **GO WITH RESERVES**. Conserver le rapport d'audit comme pièce justificative.
+- [ ] Décision finale du responsable sur la clôture technique, séparément de la fusion et du déploiement.
 
 ## 6. Critère de décision
 
@@ -85,8 +85,16 @@ Ces trois scénarios ont été exécutés dans un harness JavaScript avec DOM et
 
 Le présent dossier corrige l'écart documentaire. Les chiffres sont désormais rattachés à des SHA précis afin d'éviter une valeur auto-référentielle qui changerait à chaque commit documentaire.
 
-## 9. Statut après correction
+## 9. Résultat du réaudit indépendant
 
-Le verdict NO GO du réaudit reste le verdict historique sur le HEAD `7ea427c503bce6a6f788aacc845fde7b923cb95c`. Le correctif S2-FIX-01 est candidat à validation, mais attend un nouveau réaudit indépendant. S2-T01 demeure partiel conformément à la dérogation TalkBack ; l'issue #2 reste ouverte.
+Le réaudit indépendant de Manus AI sur le HEAD `ce426197b7dba84b7459a49db87722c7b219691d` conclut **GO WITH RESERVES**. Aucun défaut critique ou majeur n'a été reproduit dans les contrôles exécutés. Le correctif S2-FIX-01 est confirmé dans les scénarios Chromium, notamment lors du passage à l'échéance sans rechargement.
 
-Aucune clôture définitive, fusion ou publication n'est autorisée par ce suivi. La décision reste humaine.
+Réserves maintenues :
+- S2-T01 reste partiel : le test TalkBack / lecteur d'écran a été explicitement abandonné par dérogation ; l'issue #2 reste ouverte. Aucune conformité complète aux lecteurs d'écran ne doit être annoncée.
+- S2-T02 : partage externe réel non testé ; les scénarios Web Share restent simulés.
+- S2-T03 : aucun numéro officiel n'est configuré ; le numéro de démonstration reste désactivé par défaut.
+- S2-T06 : aucune image sociale officielle validée n'est disponible.
+- La production `https://mirapd.netlify.app` sert encore Sprint 1 ; Sprint 2 n'est pas publié.
+- Les permissions réelles du presse-papiers, les applications de partage externes, Safari/Firefox et les appareils physiques ne font pas partie des vérifications confirmées.
+
+Le rapport d'audit donne un verdict technique favorable avec réserves ; il ne vaut pas décision de clôture institutionnelle. Aucune fusion dans `main`, aucun déploiement et aucune modification de configuration de production ne sont autorisés par ce dossier. La décision reste humaine.
