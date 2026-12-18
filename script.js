@@ -64,7 +64,9 @@
 
   function updateAnnualProgress(now) {
     const elapsed = Math.min(Math.max(now - periodStart, 0), target - periodStart);
-    const percentage = Math.round((elapsed / (target - periodStart)) * 100);
+    const percentage = now >= target
+      ? 100
+      : Math.min(99, Math.floor((elapsed / (target - periodStart)) * 100));
     progressFill.style.width = `${percentage}%`;
     progressValue.textContent = `${percentage} %`;
     progressTrack.setAttribute("aria-valuenow", String(percentage));
