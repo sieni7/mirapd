@@ -94,6 +94,25 @@ Ces observations doivent être étiquetées comme « recette utilisateur rapport
 
 Vérifie si ces réserves sont toujours exactes, si le code crée des risques supplémentaires et si certaines peuvent être levées par une inspection ou un test reproductible. Ne les supprime pas simplement parce qu'elles sont documentées.
 
+## Correctifs F1 à F4 à auditer sur le HEAD courant
+
+Un audit précédent sur le commit `be6aebaaf15537975e2855d2d0f1a8a29b9a6a9c` a identifié F1 à F4. Les corrections suivantes ont depuis été committées sur `dev_sprint_3` :
+
+- **F1 — Progression annuelle** : commit `2a42310`. Vérifier que la progression ne dépasse jamais 99 % lorsque `now < target`, et atteint exactement 100 % uniquement lorsque `now >= target`. Contrôler également la cohérence du rendu et de `aria-valuenow`.
+- **F2 — Fallback image** : commit `a6caa88`. Vérifier le cas où le PNG échoue avant l'exécution du script, notamment la détection `complete && naturalWidth === 0`, ainsi que le chargement normal.
+- **F3 — Annulation du partage** : commit `673c673`. Vérifier que les statuts du partage du verset et de la page sont réinitialisés au début de chaque tentative et qu'un `AbortError` ne laisse aucun ancien message de succès.
+- **F4 — Favicon** : commits `a1e348e` et `2411cc2`. Vérifier le SVG, sa déclaration HTML, la réponse HTTP 200 et l'absence de 404 favicon dans le réseau.
+
+Pour chacun, fournir un statut PASS / FAIL / NOT TESTED, les étapes exactes, les preuves et les limites. Ne pas considérer le fait qu'un correctif soit committé comme une preuve de réussite. Exécuter au minimum `node --check script.js`, `node --check config.js` et `git diff --check` si l'environnement le permet.
+
+## Réconciliation documentaire à contrôler
+
+- Confirmer que le README décrit le Sprint 3 comme corrigé mais en attente des tests de non-régression et du nouvel audit.
+- Vérifier que les critères distinguent corrections intégrées et tests réellement exécutés.
+- Vérifier que le rapport de clôture ne présente pas l'ancien verdict comme un verdict final après corrections.
+- Dans le guide QR, distinguer le scan physique rapporté par l'utilisateur, l'impression A4 rapportée et le décodage indépendant non reproduit.
+- Signaler toute contradiction, affirmation non étayée ou réserve qui aurait été indûment levée.
+
 ## Méthode et preuves attendues
 
 - Inspecte le contenu du HEAD audité, pas une version locale supposée à jour.
