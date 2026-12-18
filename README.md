@@ -6,7 +6,8 @@ Landing page statique et responsive présentant la vision « 2027, l'année des 
 
 - **Sprint 1 — Excellence visuelle :** terminé, audité avec le verdict indépendant **GO WITH RESERVES**, puis fusionné dans `main`.
 - **Réserve héritée :** correction du focus du lien « Aller au contenu principal », suivie dans [l'issue #2](https://github.com/sieni7/mirapd/issues/2). Elle doit être vérifiée au Sprint 2 avant d'être considérée comme levée.
-- **Sprint 2 — Engagement communautaire et partage :** implémentation fonctionnelle déposée sur `dev_sprint_2`. Le partage du verset et de la page sont codés. Le CTA WhatsApp de démonstration est désactivé par défaut ; toute activation de démonstration est explicitement signalée, et le CTA post-échéance exige une destination officielle distincte validée. Le domaine de production `https://mirapd.netlify.app` est confirmé et configuré dans `config.js` ainsi que dans les métadonnées HTML. L'audit navigateur précédent a validé le parcours clavier et plusieurs scénarios Playwright sur un commit antérieur ; le test lecteur d'écran est reporté par dérogation du responsable. Les corrections ultérieures doivent encore être réauditées sur le HEAD courant. Aucune fusion n'est autorisée sans décision explicite du responsable.
+- **Sprint 2 — Engagement communautaire et partage :** clôturé avec réserves après audit indépendant GO WITH RESERVES et fusion autorisée dans `main`. Les tests lecteurs d'écran et certains tests sur appareils physiques restent non effectués.
+- **Sprint 3 — Finition visuelle et préparation à la diffusion :** en cours sur `dev_sprint_3`. La palette bleu royal / or / ivoire est intégrée ; une progression annuelle accessible et un QR code vectoriel sont ajoutés. La composition typographique 2027 reste en attente de transfert du PNG dans le dépôt. Aucun merge ni déploiement n'est autorisé sans décision explicite du responsable.
 
 ## Fichiers principaux
 
@@ -19,6 +20,9 @@ Landing page statique et responsive présentant la vision « 2027, l'année des 
 - `docs/audit-prompt-sprint-1.md` : consignes de l'audit indépendant du Sprint 1.
 - `docs/sprint-2-acceptance-criteria.md` : tâches et critères d'acceptation du Sprint 2.
 - `docs/audit-prompt-sprint-2.md` : consignes de l'audit indépendant du Sprint 2.
+- `docs/sprint-3-acceptance-criteria.md` : tâches et critères d'acceptation du Sprint 3.
+- `docs/audit-prompt-sprint-3.md` : consignes de l'audit indépendant du Sprint 3.
+- `docs/qr-code.md` : destination et consignes de validation / impression du QR code.
 
 ## Déploiement
 
