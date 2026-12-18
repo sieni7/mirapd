@@ -23,10 +23,17 @@
   const visionArtwork = document.querySelector('.vision-artwork');
   const visionFallback = document.querySelector('.vision-fallback');
   if (visionArtwork && visionFallback) {
-    visionArtwork.addEventListener('error', () => {
+    const showVisionFallback = () => {
       visionArtwork.hidden = true;
       visionFallback.hidden = false;
-    }, { once: true });
+    };
+
+    visionArtwork.addEventListener('error', showVisionFallback, { once: true });
+
+    // L'image peut avoir échoué avant l'installation du gestionnaire d'événement.
+    if (visionArtwork.complete && visionArtwork.naturalWidth === 0) {
+      showVisionFallback();
+    }
   }
 
   const config = window.MIRAPD_CONFIG || {};
