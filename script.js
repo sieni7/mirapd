@@ -1,5 +1,6 @@
 (() => {
   const target = new Date("2027-01-01T00:00:00+00:00").getTime();
+  const periodStart = new Date("2026-01-01T00:00:00+00:00").getTime();
   const fields = {
     days: document.getElementById("days"),
     hours: document.getElementById("hours"),
@@ -8,6 +9,9 @@
   };
   const label = document.getElementById("countdown-label");
   const countdown = document.getElementById("countdown");
+  const progressTrack = document.getElementById("progress-track");
+  const progressFill = document.getElementById("progress-fill");
+  const progressValue = document.getElementById("progress-value");
   let timerId = null;
   let celebrationShown = false;
   const pad = value => String(value).padStart(2, "0");
@@ -49,6 +53,14 @@
     communityPanel.hidden = false;
   }
 
+  function updateAnnualProgress(now) {
+    const elapsed = Math.min(Math.max(now - periodStart, 0), target - periodStart);
+    const percentage = Math.round((elapsed / (target - periodStart)) * 100);
+    progressFill.style.width = `${percentage}%`;
+    progressValue.textContent = `${percentage} %`;
+    progressTrack.setAttribute("aria-valuenow", String(percentage));
+  }
+
   function showCelebration() {
     if (celebrationShown) return;
     celebrationShown = true;
@@ -64,8 +76,10 @@
   }
 
   function updateCountdown() {
-    const remaining = target - Date.now();
+    const now = Date.now();
+    const remaining = target - now;
     renderContact(remaining <= 0);
+    updateAnnualProgress(now);
 
     if (remaining <= 0) {
       showCelebration();
