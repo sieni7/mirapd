@@ -1,17 +1,17 @@
-# Configuration MI-RAP-D
+# Configuration MIRAPD
 
 Les paramètres sont centralisés dans **`config.js`**, chargé avant `script.js`.
 
 ## Numéro WhatsApp de démonstration
 
-Le numéro de démonstration fourni par le responsable reste conservé dans `whatsappNumber`, mais son affichage est désactivé par défaut :
+Le numéro de démonstration fourni pour cette phase reste conservé dans `whatsappNumber`, mais son affichage est désactivé par défaut. La valeur ci-dessous est un exemple masqué, pas une valeur à copier :
 
 ```js
 whatsappNumber: "225XXXXXXXXXX",
 demoContactEnabled: false
 ```
 
-Pour une démonstration explicitement autorisée avant l'échéance, `demoContactEnabled` peut être réglé temporairement sur `true`. L'interface indique alors clairement « démonstration temporaire » et précise que le numéro n'est pas un canal institutionnel permanent. Remettre ce paramètre à `false` avant tout déploiement public ordinaire.
+Pour une démonstration explicitement autorisée avant l'échéance, `demoContactEnabled` peut être réglé temporairement sur `true`. Le numéro réel déjà présent dans le fichier est visible dans le JavaScript livré au navigateur : `config.js` n'est pas un emplacement secret. L'interface indique alors clairement « démonstration temporaire » et précise que le numéro n'est pas un canal institutionnel permanent. Remettre ce paramètre à `false` avant tout déploiement public ordinaire. Vérifier également que la présence du numéro de démonstration dans le code source public est volontaire.
 
 ## Destination officielle après échéance
 

@@ -27,7 +27,7 @@ Amener la landing MIRAPD à un niveau de finition cohérent avec la nouvelle ide
 - [x] Intégrer la composition au hero et remplacer les titres provisoires redondants.
 - [x] Fournir un texte alternatif descriptif et conserver le titre principal sémantique.
 - [x] Ajouter des règles responsive dédiées à l'image.
-- [x] Contrôler le rendu visuel de la composition dans le navigateur. Le défaut F2 de fallback précoce est corrigé dans `a6caa88` ; scénario d'échec et transparence effective restent à tester séparément.
+- [x] Contrôler le rendu visuel de la composition dans le navigateur. Le fallback est corrigé dans `a6caa88` et son masquage CSS effectif dans `ac44de8`. Le réaudit a reproduit l'échec précoce et contrôlé le canal alpha du PNG.
 
 ### S3-T04 — Finitions du hero et responsive
 - [x] Vérifier visuellement les largeurs 320, 375, 768, 1024 et 1440 px (aucun débordement, texte coupé ou bouton inaccessible signalé).
@@ -37,7 +37,7 @@ Amener la landing MIRAPD à un niveau de finition cohérent avec la nouvelle ide
 
 ### S3-T05 — Progression du compte à rebours
 - [x] Ajouter une indication visuelle de progression vers le 1er janvier 2027.
-- [x] Définir une formule documentée et stable. Réserve F1 de l'audit initial corrigée dans le commit `2a42310` ; tests temporels et ARIA encore à exécuter.
+- [x] Définir une formule documentée et stable. Réserve F1 corrigée dans `2a42310` ; tests temporels et cohérence ARIA PASS au réaudit indépendant.
 - [x] Gérer proprement l'état après échéance.
 - [x] Respecter le contraste et les technologies d'assistance.
 
@@ -68,8 +68,8 @@ Amener la landing MIRAPD à un niveau de finition cohérent avec la nouvelle ide
 
 ### S3-T10 — Documentation et clôture
 - [x] Mettre à jour README et guide QR selon les preuves réellement disponibles.
-- [x] Produire / réconcilier le rapport de suivi avec commits, tests en attente et réserves.
-- [ ] Soumettre les corrections à un nouvel audit indépendant en lecture seule.
+- [x] Produire / réconcilier le rapport de clôture avec commits, résultats du réaudit, limites et réserves.
+- [x] Soumettre les corrections à un nouvel audit indépendant en lecture seule : réaudit du 18/12/2026, verdict GO WITH RESERVES sur le HEAD `ac44de8`.
 - [ ] Attendre la décision explicite du responsable avant toute fusion ou publication.
 
 ## Ordre d'exécution
@@ -106,32 +106,31 @@ Une tâche est terminée uniquement si ses critères sont vérifiés, son change
 ### Verdict de recette
 **S3-T09 : VALIDÉE AVEC RÉSERVES DOCUMENTÉES**, pour les parcours et environnements effectivement testés ci-dessus. Ce verdict ne vaut ni certification d'accessibilité complète, ni validation multi-navigateurs, ni validation du canal WhatsApp officiel.
 
-La recette utilisateur est suffisamment concluante pour soumettre le Sprint 3 à l'audit indépendant. L'auditeur doit examiner les réserves ci-dessus et les éléments non testés avant de rendre son propre verdict.
+La recette utilisateur et le réaudit indépendant sont consignés séparément. Le réaudit indépendant du HEAD `ac44de8` a rendu le verdict GO WITH RESERVES ; les réserves et éléments non testés restent explicitement listés.
 
 Aucune fusion vers `main`, aucune publication et aucun déploiement ne sont autorisés par ce rapport. La décision finale appartient au responsable humain.
 
 
 ## Correctifs issus de l'audit indépendant — F1 à F4
 
-L'audit indépendant du HEAD `be6aebaaf15537975e2855d2d0f1a8a29b9a6a9c` a rendu le verdict **GO WITH RESERVES** et identifié quatre défauts. Les corrections suivantes sont intégrées sur `dev_sprint_3`; elles ne sont pas considérées comme validées avant exécution des tests ci-dessous.
+L'audit indépendant du HEAD `be6aebaaf15537975e2855d2d0f1a8a29b9a6a9c` a rendu le verdict **GO WITH RESERVES** et identifié quatre défauts. Les corrections suivantes sont intégrées sur `dev_sprint_3` et ont été testées par l'auditeur indépendant sur le HEAD `ac44de8c387f72f08f21e2538803a28486b48647`.
 
 | ID | Défaut | Correction intégrée | Commit | Validation d'exécution |
 |---|---|---|---|---|
-| F1 | Progression à 100 % avant l'échéance | Arrondi inférieur et plafond à 99 % tant que `now < target`; 100 % uniquement si `now >= target` | `2a42310` | NOT TESTED — tests temporels à exécuter |
-| F2 | Fallback absent si le PNG échoue avant le script | Gestionnaire `error` installé puis contrôle immédiat de `complete` et `naturalWidth` | `a6caa88` | NOT TESTED — provoquer un échec avant l'exécution du script |
-| F3 | Ancien statut après annulation d'un partage | Effacement du statut au début des tentatives de partage du verset et de la page | `673c673` | NOT TESTED — tester succès puis AbortError sur les deux parcours |
-| F4 | Requête favicon en 404 | Ajout de `favicon.svg` à la racine et déclaration `rel=icon` dans `index.html` | `a1e348e`, `2411cc2` | NOT TESTED — vérifier réponse 200 et absence de 404 favicon |
+| F1 | Progression à 100 % avant l'échéance | Arrondi inférieur et plafond à 99 % tant que `now < target`; 100 % uniquement si `now >= target` | `2a42310` | PASS — horloge simulée : 0 %, 99 %, 99 %, 100 %, 100 % ; largeur, texte et ARIA concordants |
+| F2 | Fallback absent si le PNG échoue avant le script | Gestionnaire `error`, contrôle de `complete` / `naturalWidth` et règle CSS `[hidden]` pour masquer réellement l'image | `a6caa88`, `ac44de8` | PASS — échec précoce reproduit avec script retardé ; image masquée et fallback visible |
+| F3 | Ancien statut après annulation d'un partage | Effacement du statut au début des tentatives de partage du verset et de la page | `673c673` | PASS — simulation contrôlée de succès puis `AbortError` sur les deux boutons ; statut vide après annulation |
+| F4 | Requête favicon en 404 | Ajout de `favicon.svg` à la racine et déclaration `rel=icon` dans `index.html` | `a1e348e`, `2411cc2` | PASS — déclaration confirmée et réponse HTTP 200 sur clone local ; aucun 404 favicon observé |
 
-### Scénarios obligatoires de non-régression
-- [ ] F1 : horloge simulée avant le début de période, à une date avant échéance, juste avant l'échéance et exactement à `2027-01-01T00:00:00Z`. Attendu : valeur comprise entre 0 et 99 avant échéance, exactement 100 à l'échéance et après.
-- [ ] F1 : vérifier la cohérence entre largeur visuelle, texte et `aria-valuenow`.
-- [ ] F2 : simuler un PNG inaccessible avant le chargement de `script.js`; le fallback textuel doit être visible et l'image masquée.
-- [ ] F2 : vérifier aussi le chargement normal de l'image.
-- [ ] F3 : tester succès puis annulation (`AbortError`) pour le partage du verset et de la page ; aucun ancien message « Partage lancé » ne doit rester.
-- [ ] F3 : vérifier le comportement des autres erreurs et du repli presse-papiers.
-- [ ] F4 : vérifier que `favicon.svg` répond en HTTP 200, s'affiche dans l'onglet et ne génère pas de requête favicon en 404.
-- [ ] Exécuter `node --check script.js`, `node --check config.js` et `git diff --check` dans un clone à jour.
-- [ ] Réexécuter la recette responsive et les contrôles de non-régression essentiels.
+### Résultats du réaudit indépendant — 18 décembre 2026
+- [x] F1 : horloge simulée avant le début de période, à une date avant échéance, juste avant l'échéance et exactement à `2027-01-01T00:00:00Z`. Valeurs observées : 0, 99, 99, 100 et 100 %.
+- [x] F1 : cohérence entre largeur visuelle, texte et `aria-valuenow` vérifiée par l'auditeur.
+- [x] F2 : PNG bloqué avant l'exécution du script, avec script retardé ; fallback visible et image masquée après ajout de la règle CSS `[hidden]`.
+- [x] F2 : chargement normal du PNG vérifié ; image visible et fallback masqué.
+- [x] F3 : simulation contrôlée de succès puis annulation (`AbortError`) pour le partage du verset et de la page ; aucun ancien message ne persiste.
+- [x] F3 : comportement du repli presse-papiers vérifié sur les parcours couverts ; autres erreurs et transfert externe réel restent hors couverture.
+- [x] F4 : déclaration `favicon.svg` et réponse HTTP 200 confirmées sur clone local ; aucun 404 favicon observé.
+- [x] Contrôles statiques : `node --check script.js`, `node --check config.js` et `git diff --check` sur l'arbre propre du clone audité — PASS.
+- [x] Responsive Chromium 320, 375, 768, 1024 et 1440 px, focus clavier, reduced-motion par émulation et parcours essentiels — PASS dans les limites détaillées au rapport.
 
-Les tests précédemment rapportés par l'utilisateur restent identifiés comme recette utilisateur ; ils ne deviennent pas des preuves indépendantes par leur simple transcription documentaire.
-
+Les résultats Playwright/Chromium ci-dessus sont les preuves exécutées par l'auditeur. Les observations de scan QR A4, de feuille de partage Windows et de rendu visuel restent identifiées séparément comme recette utilisateur rapportée.
