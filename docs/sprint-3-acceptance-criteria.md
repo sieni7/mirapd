@@ -20,20 +20,20 @@ Amener la landing MIRAPD à un niveau de finition cohérent avec la nouvelle ide
 ### S3-T02 — Nouvelle charte graphique
 - [x] Appliquer la palette bleu royal, or et ivoire.
 - [x] Harmoniser les composants principaux et le bloc Genèse 2:2.
-- [ ] Effectuer une recette visuelle sur desktop et mobile.
+- [x] Effectuer une recette visuelle sur desktop et mobile (recette navigateur réalisée le 18/12/2026 ; voir bilan).
 
 ### S3-T03 — Composition typographique 2027
 - [x] Ajouter le fichier `assets/images/vision-2027.png` à la branche `dev_sprint_3` (commit de transfert : `1a3d1e5`).
 - [x] Intégrer la composition au hero et remplacer les titres provisoires redondants.
 - [x] Fournir un texte alternatif descriptif et conserver le titre principal sémantique.
 - [x] Ajouter des règles responsive dédiées à l'image.
-- [ ] Contrôler le rendu visuel, la transparence effective et le repli en cas d'échec de chargement dans un navigateur.
+- [x] Contrôler le rendu visuel de la composition dans le navigateur ; transparence effective et repli en cas d'échec non provoqué/non vérifié séparément.
 
 ### S3-T04 — Finitions du hero et responsive
-- [ ] Vérifier visuellement les largeurs 320, 375, 768, 1024 et 1440 px (règles de protection responsive ajoutées, recette navigateur encore à exécuter).
+- [x] Vérifier visuellement les largeurs 320, 375, 768, 1024 et 1440 px (aucun débordement, texte coupé ou bouton inaccessible signalé).
 - [x] Ajouter des garde-fous CSS contre les débordements et contraintes de largeur.
 - [x] Conserver la prise en compte de prefers-reduced-motion.
-- [ ] Vérifier visuellement la hiérarchie des titres et la lisibilité des textes.
+- [x] Vérifier visuellement la hiérarchie des titres et la lisibilité des textes.
 
 ### S3-T05 — Progression du compte à rebours
 - [x] Ajouter une indication visuelle de progression vers le 1er janvier 2027.
@@ -49,21 +49,21 @@ Amener la landing MIRAPD à un niveau de finition cohérent avec la nouvelle ide
 
 ### S3-T07 — Performance et robustesse
 - [x] Supprimer la dépendance aux polices Google distantes ; utiliser les polices de repli système.
-- [ ] Vérifier le poids des images et les dimensions explicites (dimensions intrinsèques 1672 × 941 déclarées dans le HTML ; poids du fichier à mesurer).
-- [ ] Contrôler les erreurs console et les ressources manquantes dans un navigateur.
+- [ ] Vérifier le poids des images (dimensions intrinsèques 1672 × 941 déclarées dans le HTML ; poids non mesuré).
+- [x] Contrôler les erreurs JavaScript dans la console du navigateur : aucune erreur rouge après rechargement ; contrôle exhaustif réseau/ressources manquantes non réalisé.
 - [x] Préserver le fonctionnement statique sans étape de compilation.
 
 ### S3-T08 — QR code de diffusion
 - [x] Générer un QR code vectoriel pointant vers https://mirapd.netlify.app.
-- [x] Vérifier la destination inscrite dans le QR vectoriel ; lisibilité physique à confirmer.
+- [x] Vérifier la destination inscrite dans le QR vectoriel et scanner le QR imprimé avec un téléphone : destination MIRAPD atteinte.
 - [x] Prévoir une zone de silence et un contraste suffisant.
-- [ ] Documenter les consignes d'impression et tester le scan sur appareil physique avant impression.
+- [x] Documenter les consignes d'impression et tester le scan sur appareil physique après impression.
 - Le QR code ne vaut pas validation du déploiement ou de la destination de production.
 
 ### S3-T09 — Recette et non-régression
-- [ ] Vérifier le compte à rebours, le partage, le verset et les CTA conditionnels.
-- [ ] Vérifier navigation clavier, focus visible et réduction des animations.
-- [ ] Tester les principaux formats responsive.
+- [x] Vérifier le partage du verset (repli presse-papiers confirmé par le message « verset copié ») et le partage de la page (fenêtre native Windows affichée avec titre et URL attendus). Le compte à rebours et tous les CTA conditionnels ne sont pas exhaustivement testés.
+- [x] Vérifier la navigation clavier et le focus visible (contour visible avec Tab). Réduction des animations non testée.
+- [x] Tester les formats responsive 320, 375, 768, 1024 et 1440 px.
 - [x] Consigner les contrôles statiques effectués et les tests non exécutés (voir bilan ci-dessous).
 
 ### S3-T10 — Documentation et clôture
@@ -79,22 +79,33 @@ S3-T01, S3-T02, S3-T04, S3-T05, S3-T07, S3-T08, S3-T09, S3-T10. S3-T03 dépend d
 Une tâche est terminée uniquement si ses critères sont vérifiés, son changement est commité avec un message Conventional Commit et les éventuelles limites sont documentées. Aucun statut de test ne doit être déclaré sans preuve.
 
 
-## Bilan de recette partielle — 18 décembre 2026
+## Bilan de recette navigateur et physique — 18 décembre 2026
 
-### Contrôles statiques effectués
-- [x] Vérification du code source du compte à rebours : cible `2027-01-01T00:00:00+00:00` et calcul de progression entre les bornes UTC 2026/2027.
-- [x] Vérification de la configuration WhatsApp : numéro de démonstration désactivé, numéro officiel vide et non validé.
-- [x] Vérification des conditions d'affichage des panneaux de partage et de contact dans le code.
-- [x] Harmonisation du nom MIRAPD dans les métadonnées et les textes de partage ; retrait du slogan des métadonnées.
-- [x] Ajout d'un repli textuel si l'image de vision ne se charge pas et déclaration de ses dimensions intrinsèques (1672 × 941).
-- [x] Vérification de la présence du QR vectoriel et de sa destination documentée.
+### Tests validés avec l'utilisateur
+- [x] Chargement de la page en local via serveur HTTP.
+- [x] Inspection visuelle desktop et mobile : identité graphique, composition 2027, bloc Genèse 2:2 et hiérarchie générale jugés satisfaisants.
+- [x] Responsive vérifié dans Chrome à 320, 375, 768, 1024 et 1440 px ; l'utilisateur confirme un rendu propre, sans défaut visible signalé.
+- [x] « Copier le verset » : fonctionnement confirmé.
+- [x] « Partager le verset » : le navigateur a affiché la confirmation « verset copié » ; le mécanisme de repli presse-papiers fonctionne. Le partage natif du verset n'a pas été observé.
+- [x] « Partager cette page » : fenêtre de partage native Windows affichée ; titre « MIRAPD | 2027, l'année des résultats hors normes » et URL https://mirapd.netlify.app/ visibles. Le lancement effectif d'une application tierce n'a pas été vérifié.
+- [x] Navigation clavier : contour de focus visible lors de l'utilisation de Tab.
+- [x] QR code imprimé : scan par téléphone confirmé et ouverture du site MIRAPD.
+- [x] Console Chrome : aucune erreur rouge signalée après rechargement.
 
-### Contrôles non exécutés
-- [ ] Rendu réel dans un navigateur et inspection de l'image/transparence.
-- [ ] Tailles 320, 375, 768, 1024 et 1440 px ; vérification des débordements.
-- [ ] Parcours clavier réel, focus et préférence de réduction des animations.
-- [ ] Tests navigateur du compte à rebours, du partage natif, du presse-papiers et du CTA.
-- [ ] Erreurs console, réseau, poids réel des images et performance.
-- [ ] Scan QR sur téléphone et épreuve d'impression.
+### Réserves non levées / limites de couverture
+- [ ] Safari et Firefox non testés ; recette effectuée dans Chrome sous Windows.
+- [ ] TalkBack et lecteurs d'écran non testés. TalkBack a été explicitement écarté par décision de l'utilisateur ; cette dérogation ne constitue pas une validation d'accessibilité par lecteur d'écran.
+- [ ] prefers-reduced-motion non testé en situation réelle.
+- [ ] Partage natif du verset non observé : seul le repli de copie a été confirmé.
+- [ ] Le partage de la page a ouvert la feuille native Windows, mais le transfert vers WhatsApp, Outlook, Gmail ou une autre application n'a pas été testé de bout en bout.
+- [ ] Le poids des images, les performances mesurées, l'onglet Réseau et l'absence de ressources manquantes n'ont pas fait l'objet d'une vérification complète.
+- [ ] Le rendu de transparence du PNG et le scénario de repli après échec de chargement n'ont pas été provoqués/testés séparément.
+- [ ] Le numéro WhatsApp officiel reste absent et non validé ; le numéro de démonstration reste désactivé. Les parcours nécessitant un contact institutionnel officiel ne sont donc pas validés.
+- [ ] Les tests physiques ont porté sur le scan du QR imprimé ; ils ne constituent pas une matrice exhaustive de téléphones et navigateurs.
 
-**Statut S3-T09 : PARTIEL — non validé.** Les contrôles de source ne remplacent pas une recette navigateur ou appareil physique. Aucun GO de recette n'est prononcé à ce stade.
+### Verdict de recette
+**S3-T09 : VALIDÉE AVEC RÉSERVES DOCUMENTÉES**, pour les parcours et environnements effectivement testés ci-dessus. Ce verdict ne vaut ni certification d'accessibilité complète, ni validation multi-navigateurs, ni validation du canal WhatsApp officiel.
+
+La recette utilisateur est suffisamment concluante pour soumettre le Sprint 3 à l'audit indépendant. L'auditeur doit examiner les réserves ci-dessus et les éléments non testés avant de rendre son propre verdict.
+
+Aucune fusion vers `main`, aucune publication et aucun déploiement ne sont autorisés par ce rapport. La décision finale appartient au responsable humain.
