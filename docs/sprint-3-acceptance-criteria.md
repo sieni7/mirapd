@@ -1,0 +1,79 @@
+# Sprint 3 — Finition visuelle et préparation à la diffusion
+
+## Objectif
+Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle identité visuelle, lisible sur mobile et prête pour une diffusion contrôlée. Le sprint reste isolé sur `dev_sprint_3`.
+
+## Gouvernance et périmètre
+- L'IA propose, les contrôles vérifient, l'humain décide.
+- Aucun commit sur `main`, aucune fusion et aucun déploiement sans autorisation explicite.
+- Ne pas inventer de logo officiel, de coordonnées, de lien communautaire ou de contenu institutionnel.
+- Conserver le compte à rebours cible du 01/01/2027 à 00:00 UTC.
+- Le numéro WhatsApp de démonstration demeure soumis à la configuration existante et ne doit pas devenir une destination officielle.
+
+## Tâches et critères d'acceptation
+
+### S3-T01 — Inventaire des ressources et état initial
+- [ ] Recenser les ressources présentes et absentes.
+- [ ] Confirmer le point de départ Git et les fichiers modifiés.
+- [ ] Documenter les dépendances bloquantes, notamment le PNG typographique 2027.
+
+### S3-T02 — Nouvelle charte graphique
+- [x] Appliquer la palette bleu royal, or et ivoire.
+- [x] Harmoniser les composants principaux et le bloc Genèse 2:2.
+- [ ] Effectuer une recette visuelle sur desktop et mobile.
+
+### S3-T03 — Composition typographique 2027
+- [ ] Ajouter un PNG transparent fidèle au visuel fourni, sans aigle, lion ni paysage.
+- [ ] Vérifier transparence, lisibilité, proportions et poids du fichier.
+- [ ] Intégrer l'image au hero avec texte alternatif pertinent et règles responsive.
+- [ ] Prévoir un repli typographique accessible si l'image ne se charge pas.
+- Dépendance : transfert du fichier binaire PNG dans le dépôt.
+
+### S3-T04 — Finitions du hero et responsive
+- [ ] Vérifier les largeurs 320, 375, 768, 1024 et 1440 px.
+- [ ] Éviter débordements horizontaux et chevauchements.
+- [ ] Respecter les préférences de réduction des animations.
+- [ ] Vérifier la hiérarchie des titres et la lisibilité des textes.
+
+### S3-T05 — Progression du compte à rebours
+- [ ] Ajouter une indication visuelle de progression vers le 1er janvier 2027.
+- [ ] Définir une formule documentée et stable, sans présenter une progression trompeuse.
+- [ ] Gérer proprement l'état après échéance.
+- [ ] Respecter le contraste et les technologies d'assistance.
+
+### S3-T06 — Action communautaire flottante
+- [ ] N'ajouter l'action que si son utilité est confirmée et sa destination configurée.
+- [ ] Ne jamais exposer un numéro de démonstration comme canal officiel.
+- [ ] Vérifier clavier, focus, mobile et absence de masquage du contenu.
+- Cette tâche peut être écartée si elle dégrade l'expérience ou si aucune destination officielle n'est validée.
+
+### S3-T07 — Performance et robustesse
+- [ ] Limiter les ressources externes non essentielles.
+- [ ] Vérifier le poids des images et les dimensions explicites.
+- [ ] Contrôler les erreurs console et les ressources manquantes.
+- [ ] Préserver le fonctionnement sans étape de compilation.
+
+### S3-T08 — QR code de diffusion
+- [ ] Générer un QR code vectoriel pointant vers https://mirapd.netlify.app.
+- [ ] Vérifier que la destination est exacte et que le code est lisible à différentes tailles.
+- [ ] Prévoir une zone de silence et un contraste suffisant.
+- [ ] Documenter les consignes d'impression et tester le scan sur appareil physique avant impression.
+- Le QR code ne vaut pas validation du déploiement ou de la destination de production.
+
+### S3-T09 — Recette et non-régression
+- [ ] Vérifier le compte à rebours, le partage, le verset et les CTA conditionnels.
+- [ ] Vérifier navigation clavier, focus visible et réduction des animations.
+- [ ] Tester les principaux formats responsive.
+- [ ] Consigner les tests non exécutés et les réserves.
+
+### S3-T10 — Documentation et clôture
+- [ ] Mettre à jour README et guide de configuration si nécessaire.
+- [ ] Produire le rapport de clôture avec commits, tests, réserves et verdict.
+- [ ] Soumettre à un audit indépendant en lecture seule.
+- [ ] Attendre la décision explicite du responsable avant toute fusion ou publication.
+
+## Ordre d'exécution
+S3-T01, S3-T02, S3-T04, S3-T05, S3-T07, S3-T08, S3-T09, S3-T10. S3-T03 dépend du fichier PNG. S3-T06 est conditionnelle à une destination officielle validée.
+
+## Définition de terminé
+Une tâche est terminée uniquement si ses critères sont vérifiés, son changement est commité avec un message Conventional Commit et les éventuelles limites sont documentées. Aucun statut de test ne doit être déclaré sans preuve.
