@@ -378,3 +378,27 @@ h1, h2 em { color: var(--gold-light); }
   .hero { padding-top: 32px; padding-bottom: 28px; }
   .countdown-panel { margin-top: 28px; }
 }
+
+
+/* Sprint 3 — composition typographique 2027 intégrée au hero. */
+.vision-title {
+  width: min(100%, 700px);
+  margin: 18px auto 0;
+  line-height: 0;
+}
+.vision-artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 390px;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 560px) {
+  .vision-title { width: 100%; margin-top: 14px; }
+  .vision-artwork { max-height: 270px; }
+}
+@media (max-width: 360px) {
+  .vision-artwork { max-height: 225px; }
+}
