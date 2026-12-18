@@ -30,10 +30,10 @@ Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle i
 - Dépendance : transfert du fichier binaire PNG dans le dépôt.
 
 ### S3-T04 — Finitions du hero et responsive
-- [ ] Vérifier les largeurs 320, 375, 768, 1024 et 1440 px.
-- [ ] Éviter débordements horizontaux et chevauchements.
-- [ ] Respecter les préférences de réduction des animations.
-- [ ] Vérifier la hiérarchie des titres et la lisibilité des textes.
+- [ ] Vérifier visuellement les largeurs 320, 375, 768, 1024 et 1440 px (règles de protection responsive ajoutées, recette navigateur encore à exécuter).
+- [x] Ajouter des garde-fous CSS contre les débordements et contraintes de largeur.
+- [x] Conserver la prise en compte de prefers-reduced-motion.
+- [ ] Vérifier visuellement la hiérarchie des titres et la lisibilité des textes.
 
 ### S3-T05 — Progression du compte à rebours
 - [x] Ajouter une indication visuelle de progression vers le 1er janvier 2027.
@@ -48,10 +48,10 @@ Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle i
 - Cette tâche peut être écartée si elle dégrade l'expérience ou si aucune destination officielle n'est validée.
 
 ### S3-T07 — Performance et robustesse
-- [ ] Limiter les ressources externes non essentielles.
-- [ ] Vérifier le poids des images et les dimensions explicites.
-- [ ] Contrôler les erreurs console et les ressources manquantes.
-- [ ] Préserver le fonctionnement sans étape de compilation.
+- [x] Supprimer la dépendance aux polices Google distantes ; utiliser les polices de repli système.
+- [ ] Vérifier le poids des images et les dimensions explicites (asset 2027 non intégré).
+- [ ] Contrôler les erreurs console et les ressources manquantes dans un navigateur.
+- [x] Préserver le fonctionnement statique sans étape de compilation.
 
 ### S3-T08 — QR code de diffusion
 - [x] Générer un QR code vectoriel pointant vers https://mirapd.netlify.app.
