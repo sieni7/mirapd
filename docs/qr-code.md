@@ -1,4 +1,4 @@
-# QR code MI-RAP-D — consignes de diffusion
+# QR code MIRAPD — consignes de diffusion
 
 ## Fichier
 `assets/images/qr-mirapd.svg`
