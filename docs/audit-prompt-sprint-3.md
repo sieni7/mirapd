@@ -12,7 +12,7 @@ L'objectif est de déterminer si le Sprint 3 satisfait ses critères d'acceptati
 - Commence par identifier le HEAD exact (SHA) et la date de l'audit.
 - Ne modifie aucun fichier, branche, issue, pull request, paramètre ou configuration.
 - Ne crée aucun commit, ne fusionne rien et ne déclenche aucun déploiement.
-- Ne touche jamais à `main) ni à la production.
+- Ne touche jamais à `main` ni à la production.
 - Ne déclare pas un test réussi sans preuve directe.
 - Distingue systématiquement : preuve vérifiée par toi, résultat de recette rapporté par l'utilisateur, information simplement documentée et contrôle non exécuté.
 - Le responsable humain conserve la décision finale.
