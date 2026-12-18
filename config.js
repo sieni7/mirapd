@@ -1,5 +1,5 @@
 /**
- * Configuration des coordonnées MI-RAP-D.
+ * Configuration des coordonnées MIRAPD.
  *
  * Le numéro de démonstration reste désactivé par défaut.
  * Une destination officielle nécessite un numéro distinct et une validation humaine explicite.
