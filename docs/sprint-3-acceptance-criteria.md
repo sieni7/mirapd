@@ -23,11 +23,11 @@ Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle i
 - [ ] Effectuer une recette visuelle sur desktop et mobile.
 
 ### S3-T03 — Composition typographique 2027
-- [ ] Ajouter un PNG transparent fidèle au visuel fourni, sans aigle, lion ni paysage.
-- [ ] Vérifier transparence, lisibilité, proportions et poids du fichier.
-- [ ] Intégrer l'image au hero avec texte alternatif pertinent et règles responsive.
-- [ ] Prévoir un repli typographique accessible si l'image ne se charge pas.
-- Dépendance : transfert du fichier binaire PNG dans le dépôt.
+- [x] Ajouter le fichier `assets/images/vision-2027.png` à la branche `dev_sprint_3` (commit de transfert : `1a3d1e5`).
+- [x] Intégrer la composition au hero et remplacer les titres provisoires redondants.
+- [x] Fournir un texte alternatif descriptif et conserver le titre principal sémantique.
+- [x] Ajouter des règles responsive dédiées à l'image.
+- [ ] Contrôler le rendu visuel, la transparence effective et le repli en cas d'échec de chargement dans un navigateur.
 
 ### S3-T04 — Finitions du hero et responsive
 - [ ] Vérifier visuellement les largeurs 320, 375, 768, 1024 et 1440 px (règles de protection responsive ajoutées, recette navigateur encore à exécuter).
