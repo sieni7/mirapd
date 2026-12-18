@@ -1,35 +1,33 @@
-# Rapport de clôture — Sprint 3
+# Rapport de suivi et de clôture — Sprint 3 MIRAPD
 
-**Projet :** MIRAPD  
 **Dépôt :** `sieni7/mirapd`  
 **Branche :** `dev_sprint_3`  
-**Date de recette :** 18 décembre 2026  
-**Statut :** prêt pour audit indépendant, avec réserves documentées
+**Date de recette utilisateur initiale :** 18 décembre 2026  
+**Audit indépendant initial :** GO WITH RESERVES  
+**État après corrections :** correctifs F1 à F4 intégrés ; tests de non-régression et nouvel audit en attente
 
 ## 1. Objectif du sprint
 
 Finaliser l'identité visuelle de la landing MIRAPD, renforcer son adaptation responsive, préparer les supports de diffusion (dont le QR code), améliorer la robustesse et documenter la configuration et les contrôles.
 
-Le sprint reste isolé sur `dev_sprint_3`. Le présent rapport ne constitue pas une autorisation de fusion, de publication ou de déploiement.
+Le sprint reste isolé sur `dev_sprint_3`. Ce rapport ne constitue pas une autorisation de fusion, de publication ou de déploiement.
 
 ## 2. Livrables réalisés
 
-- Nouvelle palette bleu profond/bleu royal, or et ivoire, harmonisée sur les composants de la page.
-- Intégration de la composition graphique « 2027 — L'ANNÉE DES RÉSULTATS HORS NORMES » dans le hero, avec texte alternatif, dimensions intrinsèques et repli textuel prévu.
-- Mise en valeur du bloc biblique Genèse 2:2.
+- Palette bleu profond/bleu royal, or et ivoire harmonisée.
+- Composition « 2027 — L'ANNÉE DES RÉSULTATS HORS NORMES » intégrée au hero avec texte alternatif, dimensions intrinsèques et fallback textuel.
+- Bloc biblique Genèse 2:2 mis en valeur.
 - Adaptations responsive et garde-fous contre les débordements.
-- Barre de progression annuelle associée au compte à rebours du 1er janvier 2027 à 00:00 UTC.
+- Compte à rebours et progression annuelle vers le 1er janvier 2027 à 00:00 UTC.
 - QR code vectoriel pointant vers https://mirapd.netlify.app et documentation d'impression.
-- Polices système locales afin d'éviter une dépendance aux polices Google distantes.
+- Polices système locales, sans dépendance aux polices Google distantes.
 - Harmonisation du nom MIRAPD et des métadonnées de partage.
-- Configuration WhatsApp conservant le numéro de démonstration désactivé et le canal officiel vide/non validé.
-- Documentation de sprint et critères d'acceptation mis à jour.
+- Configuration WhatsApp avec numéro de démonstration désactivé et canal officiel vide/non validé.
+- Favicon SVG cohérent avec la charte, déclaré dans le HTML.
 
-## 3. Résultats de recette utilisateur
+## 3. Recette utilisateur rapportée — 18 décembre 2026
 
-Les contrôles suivants ont été réalisés avec l'utilisateur le 18 décembre 2026 :
-
-| Contrôle | Résultat observé |
+| Contrôle | Résultat rapporté |
 |---|---|
 | Chargement local | Réussi |
 | Rendu visuel desktop/mobile | Satisfaisant |
@@ -38,40 +36,73 @@ Les contrôles suivants ont été réalisés avec l'utilisateur le 18 décembre 
 | Partager le verset | Repli presse-papiers fonctionnel ; confirmation « verset copié » |
 | Partager cette page | Feuille de partage native Windows affichée avec le titre et l'URL attendus |
 | Navigation clavier | Contour de focus visible avec Tab |
-| QR code imprimé | Scan par téléphone réussi ; site MIRAPD ouvert |
+| QR code imprimé sur A4 | Scan avec téléphone et ouverture du site rapportés comme réussis |
 | Console Chrome | Aucune erreur rouge signalée après rechargement |
 
-Limites d'interprétation : le partage natif du verset n'a pas été observé ; le repli de copie a fonctionné. Pour le partage de la page, l'ouverture de la feuille Windows a été constatée, mais le transfert vers une application tierce n'a pas été testé de bout en bout.
+Limites : le partage natif du verset n'a pas été observé ; le transfert du partage de page vers une application tierce n'a pas été testé de bout en bout. Ces résultats restent des observations de recette utilisateur et non des preuves indépendantes de l'auditeur.
 
-## 4. Réserves non levées
+## 4. Audit indépendant initial
 
-1. **Navigateurs :** Safari et Firefox non testés ; recette effectuée dans Chrome sous Windows.
-2. **Technologies d'assistance :** TalkBack/lecteurs d'écran non testés. TalkBack a été explicitement écarté par l'utilisateur ; cette dérogation n'est pas une validation d'accessibilité complète.
-3. **Mouvement :** préférence `prefers-reduced-motion` non testée en situation réelle.
-4. **Partage :** partage natif du verset non confirmé ; intégration de bout en bout avec les applications tierces non vérifiée pour le partage de page.
-5. **Performance et réseau :** poids des images, mesures de performance, onglet Réseau et inventaire complet des ressources non vérifiés.
-6. **Image de vision :** transparence effective du PNG et comportement de repli après échec de chargement non provoqués séparément.
-7. **Contact institutionnel :** numéro WhatsApp officiel toujours absent et non validé ; numéro de démonstration désactivé. Les parcours qui exigent un contact officiel ne sont pas validés.
-8. **Appareils :** scan QR physique testé, mais pas de matrice exhaustive de téléphones et navigateurs.
+L'audit indépendant réalisé sur le HEAD `be6aebaaf15537975e2855d2d0f1a8a29b9a6a9c` a rendu le verdict **GO WITH RESERVES** et identifié quatre défauts :
 
-Ces points sont des limites de couverture ou des prérequis métier documentés ; aucun défaut bloquant n'a été signalé pendant les tests effectivement réalisés.
+| ID | Constat initial | Gravité | État |
+|---|---|---|---|
+| F1 | Progression affichant 100 % près de 44 heures avant l'échéance | Majeure | Correctif intégré ; test en attente |
+| F2 | Fallback de l'image 2027 non affiché si le PNG échoue avant le chargement du script | Majeure | Correctif intégré ; test en attente |
+| F3 | Ancien message « Partage lancé » conservé après annulation | Mineure | Correctif intégré ; test en attente |
+| F4 | Requête navigateur vers `/favicon.ico` en 404 | Mineure | Favicon SVG ajouté ; test réseau en attente |
 
-## 5. Verdict de recette
+Le verdict GO WITH RESERVES porte sur l'ancien HEAD audité. Il ne constitue pas un verdict sur le code corrigé.
 
-**S3-T09 — VALIDÉE AVEC RÉSERVES DOCUMENTÉES**, dans les limites des environnements et parcours testés.
+## 5. Traçabilité des corrections
 
-**Sprint 3 — PRÊT POUR AUDIT INDÉPENDANT.** L'auditeur doit examiner les livrables, les critères d'acceptation et chacune des réserves avant de rendre un verdict indépendant. Le présent rapport ne préjuge pas de ce verdict.
+| Correction | Commit(s) | Résumé |
+|---|---|---|
+| F1 | `2a42310` | Progression plafonnée à 99 % avant l'échéance ; 100 % uniquement à partir de l'échéance |
+| F2 | `a6caa88` | Gestion de l'échec d'image précoce après contrôle de `complete` et `naturalWidth` |
+| F3 | `673c673` | Réinitialisation des statuts de partage au début de chaque tentative |
+| F4 | `a1e348e`, `2411cc2` | Ajout du favicon SVG et déclaration explicite dans `index.html` |
 
-## 6. Gouvernance et décision
+**Important :** les corrections sont présentes dans la branche, mais aucun résultat de test d'exécution n'est encore consigné. Le statut est donc « intégré — à vérifier », et non « validé ».
+
+## 6. Tests de non-régression restant à exécuter
+
+- [ ] F1 : simuler des instants avant échéance et exactement à `2027-01-01T00:00:00Z` ; vérifier 99 % maximum avant et exactement 100 % à l'échéance.
+- [ ] F1 : vérifier cohérence entre largeur de barre, texte et `aria-valuenow`.
+- [ ] F2 : provoquer un échec du PNG avant l'exécution de `script.js` ; confirmer que le fallback apparaît.
+- [ ] F2 : confirmer le rendu normal lorsque le PNG est disponible.
+- [ ] F3 : tester succès puis annulation `AbortError` pour le partage du verset et de la page.
+- [ ] F3 : confirmer qu'aucun ancien message de succès ne persiste après annulation.
+- [ ] F4 : vérifier `favicon.svg` en HTTP 200, l'icône dans l'onglet et l'absence de 404 favicon.
+- [ ] Exécuter `node --check script.js`, `node --check config.js` et `git diff --check` dans un clone à jour.
+- [ ] Rejouer les contrôles responsive et les parcours essentiels de non-régression.
+
+Aucune de ces cases ne doit être cochée sur la seule base de l'inspection du code ou de la présence d'un commit.
+
+## 7. Réserves résiduelles
+
+1. Safari et Firefox non testés.
+2. TalkBack et lecteurs d'écran non testés ; TalkBack a été explicitement écarté par l'utilisateur. Cette dérogation n'est pas une validation d'accessibilité complète.
+3. `prefers-reduced-motion` non testé en situation réelle.
+4. Partage natif du verset non observé ; seul le repli de copie a été rapporté.
+5. Transfert du partage de page vers une application tierce non testé de bout en bout.
+6. Poids des images, mesures de performance et inventaire exhaustif des ressources non vérifiés.
+7. Transparence effective du PNG non contrôlée séparément.
+8. Numéro WhatsApp officiel absent et non validé ; numéro de démonstration désactivé.
+9. QR physique testé sur une recette utilisateur A4 ; matrice multi-appareils et support final de diffusion non testés. Décodage indépendant du SVG non reproduit dans le présent cycle.
+10. Les tests d'exécution des corrections F1 à F4 restent à effectuer.
+
+## 8. Décision et gouvernance
 
 La règle du projet demeure : **« L'IA propose, les contrôles vérifient, l'humain décide. »**
 
 - Branche de travail : `dev_sprint_3`.
-- Aucune modification de `main` demandée ou autorisée.
-- Aucune fusion, publication ou déploiement autorisé par ce rapport.
-- Toute décision de clôture définitive et toute promotion vers la production restent soumises à l'approbation explicite du responsable humain.
+- `main` n'a pas été modifiée par ce cycle de correction.
+- Aucune fusion, publication ou déploiement n'a été effectué.
+- Le sprint ne doit pas être présenté comme prêt à fusionner avant les tests de non-régression et un nouvel audit indépendant.
+- Toute promotion vers la production exige une décision explicite du responsable humain.
 
-## 7. Références
+## 9. Références
 
 - Critères d'acceptation : [docs/sprint-3-acceptance-criteria.md](sprint-3-acceptance-criteria.md)
 - Prompt d'audit : [docs/audit-prompt-sprint-3.md](audit-prompt-sprint-3.md)
