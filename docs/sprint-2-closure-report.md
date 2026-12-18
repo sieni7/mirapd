@@ -16,7 +16,7 @@ Ce document prépare la revue de clôture. Il ne constitue pas un audit indépen
 - Au HEAD audité `7ea427c503bce6a6f788aacc845fde7b923cb95c`, `dev_sprint_2` était en avance de 44 commits sur `main`, sans retard, avec neuf fichiers modifiés.
 - Le point de divergence / base de comparaison reste le commit de Sprint 1 `76bafbaee4b0c9ddf64b8a878f9693940e8852fc`.
 - Après le correctif S2-FIX-01 (`266ca4ad509b23c4c24c852d1e85a2ccb1d8ea2d`), la branche était en avance de 45 commits et le diff portait toujours sur neuf fichiers : `README.md`, `config.js`, `docs/audit-prompt-sprint-2.md`, `docs/configuration.md`, `docs/sprint-2-acceptance-criteria.md`, `docs/sprint-2-closure-report.md`, `index.html`, `script.js`, `style.css`.
-- Ces chiffres sont explicitement rattachés aux SHA ci-dessus ; le présent commit documentaire les fera évoluer d'un commit supplémentaire.
+- Repères historiques : `266ca4ad…` correspond à 45 commits d'avance, `ce426197…` à 46 et le HEAD documentaire `570f971dba18936ecbb78eea819f86658afe3f77` à 47 commits d'avance sur `main` (comparaison vérifiée le 18/12/2026). Ces compteurs décrivent chacun leur SHA et ne constituent pas une valeur dynamique pour les commits ultérieurs.
 - Aucun changement de `main`, aucune fusion et aucun déploiement n'ont été effectués.
 
 ## 3. Matrice de clôture provisoire
@@ -26,21 +26,21 @@ Ce document prépare la revue de clôture. Il ne constitue pas un audit indépen
 | S2-T01 — Lien d'évitement | **Partiel** | Un audit précédent a vérifié le parcours clavier Chromium. Test lecteur d'écran abandonné par décision du responsable le 17/12/2026. Issue #2 maintenue ouverte. |
 | S2-T02 — Partage de page | **Partiel** | Tests navigateur favorables sur les scénarios simulés ; le partage avec une application externe réelle n'a pas été vérifié. |
 | S2-T03 — Contact communauté | **Partiel** | Les règles de destination sont vérifiées en navigateur ; aucun numéro officiel n'est configuré. |
-| S2-T04 — Genèse 2:2 | **Satisfait dans les scénarios testés** | Copie/partage vérifiés dans les scénarios de test ; les permissions réelles du presse-papiers et une application externe restent hors périmètre. |
+| S2-T04 — Genèse 2:2 | **Partiel** | Scénarios contrôlés de copie/partage réussis ; permissions réelles du presse-papiers et intégration avec une application externe non vérifiées. |
 | S2-T05 — Après échéance | **Satisfait dans les scénarios navigateur testés** | La transition à minuit sans rechargement a été vérifiée dans Chromium ; destination officielle affichée uniquement si validée et distincte, sinon CTA masqué. |
 | S2-T06 — Métadonnées sociales | **Partiel** | Métadonnées présentes dans le HTML initial. Pas d'image sociale officielle. La production avait été observée sur l'ancien Sprint 1 lors de l'audit précédent ; vérifier le déploiement cible après publication autorisée. |
 
 ## 4. Réserves à conserver
 
 1. **Accessibilité lecteur d'écran** : test non réalisé par dérogation. Ne pas annoncer de conformité complète. Garder l'issue https://github.com/sieni7/mirapd/issues/2 ouverte.
-2. **Audit final** : le rapport NO GO précédent concernait un commit antérieur aux corrections. Un audit indépendant en lecture seule doit examiner le HEAD final.
+2. **Audit final (historique, résolu avec réserves)** : le rapport NO GO concernait un commit antérieur aux corrections. Cette demande de réaudit a été satisfaite par le réaudit indépendant de Manus AI sur `ce426197…`, qui a conclu **GO WITH RESERVES** le 17/12/2026. Le commit documentaire `570f971…` n'a modifié que ce dossier ; il n'a pas changé le code audité. Les réserves restantes sont détaillées à la section 9.
 3. **Production Netlify** : le dernier audit a constaté que `https://mirapd.netlify.app` servait encore l'ancienne version Sprint 1. Ne pas annoncer Sprint 2 comme publié tant qu'un déploiement contrôlé n'a pas été vérifié.
 4. **Image Open Graph** : aucune image officielle validée n'a été fournie ; ne pas en inventer.
 5. **Destination institutionnelle** : aucun numéro officiel post-échéance n'est configuré. Le contact de démonstration reste désactivé par défaut.
 
 ## 5. Contrôles à effectuer pour la clôture
 
-- [x] Réaudit indépendant en lecture seule du HEAD `ce426197b7dba84b7459a49db87722c7b219691d` : verdict **GO WITH RESERVES**.
+- [x] Réaudit indépendant en lecture seule du commit applicatif `ce426197b7dba84b7459a49db87722c7b219691d` : verdict **GO WITH RESERVES**. Le HEAD documentaire ultérieur `570f971…` ne modifie que le dossier de clôture.
 - [x] Scénarios Web Share et Clipboard examinés ; tests d'intégration avec applications externes et permissions système non réalisés.
 - [x] Scénarios du compte à rebours avant, à et après l'échéance, y compris transition sans rechargement, vérifiés en Chromium.
 - [x] Masquage par défaut du CTA et conditions de destination officielle distincte vérifiés.
@@ -79,7 +79,7 @@ Contrôles exécutés après le commit :
 - Passage avant échéance avec démo activée et numéro officiel non validé : le lien est retiré et le panneau masqué après échéance.
 - Passage avant échéance avec démo activée et numéro officiel identique au numéro démo : le lien est retiré et le panneau masqué après échéance.
 
-Ces trois scénarios ont été exécutés dans un harness JavaScript avec DOM et horloge simulés. Il ne s'agit pas d'un test Chromium/Playwright ni d'un audit indépendant. S2-T05 ne doit donc pas être déclaré validé avant réexécution par l'auditeur sur le nouveau HEAD.
+Ces trois scénarios ont été exécutés dans un harness JavaScript avec DOM et horloge simulés ; pris isolément, ils ne constituaient ni un test Chromium/Playwright ni un audit indépendant. Cette réserve a ensuite été levée sur le plan de la reproduction Chromium par le réaudit indépendant du 17/12/2026 sur `ce426197…`, qui a confirmé la transition à l'échéance sans rechargement. Les autres limites de couverture restent applicables.
 
 ### S2-FIX-02 — Cohérence des chiffres Git
 
@@ -98,3 +98,9 @@ Réserves maintenues :
 - Les permissions réelles du presse-papiers, les applications de partage externes, Safari/Firefox et les appareils physiques ne font pas partie des vérifications confirmées.
 
 Le rapport d'audit donne un verdict technique favorable avec réserves ; il ne vaut pas décision de clôture institutionnelle. Aucune fusion dans `main`, aucun déploiement et aucune modification de configuration de production ne sont autorisés par ce dossier. La décision reste humaine.
+
+## 10. Principe de gouvernance
+
+**« L'IA propose, les contrôles vérifient, l'humain décide. »**
+
+L'assistance de l'IA et les résultats des contrôles éclairent la décision ; ils ne se substituent jamais à l'approbation explicite du responsable humain. La validation technique, la clôture du Sprint 2, la fusion vers `main` et le déploiement en production demeurent quatre décisions distinctes.
