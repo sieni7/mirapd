@@ -109,3 +109,29 @@ Une tâche est terminée uniquement si ses critères sont vérifiés, son change
 La recette utilisateur est suffisamment concluante pour soumettre le Sprint 3 à l'audit indépendant. L'auditeur doit examiner les réserves ci-dessus et les éléments non testés avant de rendre son propre verdict.
 
 Aucune fusion vers `main`, aucune publication et aucun déploiement ne sont autorisés par ce rapport. La décision finale appartient au responsable humain.
+
+
+## Correctifs issus de l'audit indépendant — F1 à F4
+
+L'audit indépendant du HEAD `be6aebaaf15537975e2855d2d0f1a8a29b9a6a9c` a rendu le verdict **GO WITH RESERVES** et identifié quatre défauts. Les corrections suivantes sont intégrées sur `dev_sprint_3`; elles ne sont pas considérées comme validées avant exécution des tests ci-dessous.
+
+| ID | Défaut | Correction intégrée | Commit | Validation d'exécution |
+|---|---|---|---|---|
+| F1 | Progression à 100 % avant l'échéance | Arrondi inférieur et plafond à 99 % tant que `now < target`; 100 % uniquement si `now >= target` | `2a42310` | NOT TESTED — tests temporels à exécuter |
+| F2 | Fallback absent si le PNG échoue avant le script | Gestionnaire `error` installé puis contrôle immédiat de `complete` et `naturalWidth` | `a6caa88` | NOT TESTED — provoquer un échec avant l'exécution du script |
+| F3 | Ancien statut après annulation d'un partage | Effacement du statut au début des tentatives de partage du verset et de la page | `673c673` | NOT TESTED — tester succès puis AbortError sur les deux parcours |
+| F4 | Requête favicon en 404 | Ajout de `favicon.svg` à la racine et déclaration `rel=icon` dans `index.html` | `a1e348e`, `2411cc2` | NOT TESTED — vérifier réponse 200 et absence de 404 favicon |
+
+### Scénarios obligatoires de non-régression
+- [ ] F1 : horloge simulée avant le début de période, à une date avant échéance, juste avant l'échéance et exactement à `2027-01-01T00:00:00Z`. Attendu : valeur comprise entre 0 et 99 avant échéance, exactement 100 à l'échéance et après.
+- [ ] F1 : vérifier la cohérence entre largeur visuelle, texte et `aria-valuenow`.
+- [ ] F2 : simuler un PNG inaccessible avant le chargement de `script.js`; le fallback textuel doit être visible et l'image masquée.
+- [ ] F2 : vérifier aussi le chargement normal de l'image.
+- [ ] F3 : tester succès puis annulation (`AbortError`) pour le partage du verset et de la page ; aucun ancien message « Partage lancé » ne doit rester.
+- [ ] F3 : vérifier le comportement des autres erreurs et du repli presse-papiers.
+- [ ] F4 : vérifier que `favicon.svg` répond en HTTP 200, s'affiche dans l'onglet et ne génère pas de requête favicon en 404.
+- [ ] Exécuter `node --check script.js`, `node --check config.js` et `git diff --check` dans un clone à jour.
+- [ ] Réexécuter la recette responsive et les contrôles de non-régression essentiels.
+
+Les tests précédemment rapportés par l'utilisateur restent identifiés comme recette utilisateur ; ils ne deviennent pas des preuves indépendantes par leur simple transcription documentaire.
+
