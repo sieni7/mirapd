@@ -18,8 +18,9 @@ Le SVG contient un code QR noir bleu nuit sur fond blanc, avec une zone de silen
 ## État de validation
 - [x] URL de destination vérifiée dans les données de génération.
 - [x] SVG vectoriel et zone de silence intégrée.
-- [x] Décodage indépendant du SVG exporté : URL décodée exactement comme attendu avec un lecteur QR.
-- [ ] Test de scan sur appareil physique.
-- [ ] Épreuve d'impression sur le support final.
+- [ ] Décodage indépendant du SVG exporté : non reproduit dans le présent cycle de vérification ; à confirmer par l'auditeur.
+- [x] Test de scan sur appareil physique : recette utilisateur rapportée le 18/12/2026, le QR imprimé sur A4 a été scanné avec un téléphone et a ouvert le site MIRAPD.
+- [x] Épreuve d'impression A4 : recette utilisateur rapportée comme satisfaisante le 18/12/2026.
+- [ ] Essai multi-appareils / multi-navigateurs et sur le support final de diffusion (bâche ou autre) : non réalisé.
 
 La génération du QR code ne constitue pas une validation de disponibilité de la page en production ni une autorisation de déploiement.
