@@ -21,6 +21,7 @@ Landing page statique et responsive présentant la vision « 2027, l'année des 
 - `docs/sprint-2-acceptance-criteria.md` : tâches et critères d'acceptation du Sprint 2.
 - `docs/audit-prompt-sprint-2.md` : consignes de l'audit indépendant du Sprint 2.
 - `docs/sprint-3-acceptance-criteria.md` : tâches et critères d'acceptation du Sprint 3.
+- `docs/sprint-3-closure-report.md` : rapport de suivi, corrections F1 à F4 et réserves du Sprint 3.
 - `docs/audit-prompt-sprint-3.md` : consignes de l'audit indépendant du Sprint 3.
 - `docs/qr-code.md` : destination et consignes de validation / impression du QR code.
 
