@@ -405,3 +405,8 @@ h1, h2 em { color: var(--gold-light); }
 @media (max-width: 360px) {
   .vision-artwork { max-height: 225px; }
 }
+
+/* Ensure the failed artwork is actually hidden when the fallback is shown. */
+.vision-artwork[hidden] {
+  display: none;
+}
