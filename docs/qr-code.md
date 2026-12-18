@@ -18,7 +18,7 @@ Le SVG contient un code QR noir bleu nuit sur fond blanc, avec une zone de silen
 ## État de validation
 - [x] URL de destination vérifiée dans les données de génération.
 - [x] SVG vectoriel et zone de silence intégrée.
-- [ ] Décodage indépendant du fichier SVG exporté.
+- [x] Décodage indépendant du SVG exporté : URL décodée exactement comme attendu avec un lecteur QR.
 - [ ] Test de scan sur appareil physique.
 - [ ] Épreuve d'impression sur le support final.
 
