@@ -27,7 +27,7 @@ Amener la landing MIRAPD à un niveau de finition cohérent avec la nouvelle ide
 - [x] Intégrer la composition au hero et remplacer les titres provisoires redondants.
 - [x] Fournir un texte alternatif descriptif et conserver le titre principal sémantique.
 - [x] Ajouter des règles responsive dédiées à l'image.
-- [x] Contrôler le rendu visuel de la composition dans le navigateur ; transparence effective et repli en cas d'échec non provoqué/non vérifié séparément.
+- [x] Contrôler le rendu visuel de la composition dans le navigateur. Le défaut F2 de fallback précoce est corrigé dans `a6caa88` ; scénario d'échec et transparence effective restent à tester séparément.
 
 ### S3-T04 — Finitions du hero et responsive
 - [x] Vérifier visuellement les largeurs 320, 375, 768, 1024 et 1440 px (aucun débordement, texte coupé ou bouton inaccessible signalé).
@@ -37,7 +37,7 @@ Amener la landing MIRAPD à un niveau de finition cohérent avec la nouvelle ide
 
 ### S3-T05 — Progression du compte à rebours
 - [x] Ajouter une indication visuelle de progression vers le 1er janvier 2027.
-- [x] Définir une formule documentée et stable, sans présenter une progression trompeuse.
+- [x] Définir une formule documentée et stable. Réserve F1 de l'audit initial corrigée dans le commit `2a42310` ; tests temporels et ARIA encore à exécuter.
 - [x] Gérer proprement l'état après échéance.
 - [x] Respecter le contraste et les technologies d'assistance.
 
@@ -67,9 +67,9 @@ Amener la landing MIRAPD à un niveau de finition cohérent avec la nouvelle ide
 - [x] Consigner les contrôles statiques effectués et les tests non exécutés (voir bilan ci-dessous).
 
 ### S3-T10 — Documentation et clôture
-- [ ] Mettre à jour README et guide de configuration si nécessaire.
-- [ ] Produire le rapport de clôture avec commits, tests, réserves et verdict.
-- [ ] Soumettre à un audit indépendant en lecture seule.
+- [x] Mettre à jour README et guide QR selon les preuves réellement disponibles.
+- [x] Produire / réconcilier le rapport de suivi avec commits, tests en attente et réserves.
+- [ ] Soumettre les corrections à un nouvel audit indépendant en lecture seule.
 - [ ] Attendre la décision explicite du responsable avant toute fusion ou publication.
 
 ## Ordre d'exécution
