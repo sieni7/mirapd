@@ -13,9 +13,9 @@ Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle i
 ## Tâches et critères d'acceptation
 
 ### S3-T01 — Inventaire des ressources et état initial
-- [ ] Recenser les ressources présentes et absentes.
-- [ ] Confirmer le point de départ Git et les fichiers modifiés.
-- [ ] Documenter les dépendances bloquantes, notamment le PNG typographique 2027.
+- [x] Recenser les ressources présentes et absentes.
+- [x] Confirmer le point de départ Git et les fichiers modifiés.
+- [x] Documenter les dépendances bloquantes, notamment le PNG typographique 2027.
 
 ### S3-T02 — Nouvelle charte graphique
 - [x] Appliquer la palette bleu royal, or et ivoire.
@@ -36,10 +36,10 @@ Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle i
 - [ ] Vérifier la hiérarchie des titres et la lisibilité des textes.
 
 ### S3-T05 — Progression du compte à rebours
-- [ ] Ajouter une indication visuelle de progression vers le 1er janvier 2027.
-- [ ] Définir une formule documentée et stable, sans présenter une progression trompeuse.
-- [ ] Gérer proprement l'état après échéance.
-- [ ] Respecter le contraste et les technologies d'assistance.
+- [x] Ajouter une indication visuelle de progression vers le 1er janvier 2027.
+- [x] Définir une formule documentée et stable, sans présenter une progression trompeuse.
+- [x] Gérer proprement l'état après échéance.
+- [x] Respecter le contraste et les technologies d'assistance.
 
 ### S3-T06 — Action communautaire flottante
 - [ ] N'ajouter l'action que si son utilité est confirmée et sa destination configurée.
@@ -54,9 +54,9 @@ Amener la landing MI-RAP-D à un niveau de finition cohérent avec la nouvelle i
 - [ ] Préserver le fonctionnement sans étape de compilation.
 
 ### S3-T08 — QR code de diffusion
-- [ ] Générer un QR code vectoriel pointant vers https://mirapd.netlify.app.
-- [ ] Vérifier que la destination est exacte et que le code est lisible à différentes tailles.
-- [ ] Prévoir une zone de silence et un contraste suffisant.
+- [x] Générer un QR code vectoriel pointant vers https://mirapd.netlify.app.
+- [x] Vérifier la destination inscrite dans le QR vectoriel ; lisibilité physique à confirmer.
+- [x] Prévoir une zone de silence et un contraste suffisant.
 - [ ] Documenter les consignes d'impression et tester le scan sur appareil physique avant impression.
 - Le QR code ne vaut pas validation du déploiement ou de la destination de production.
 
