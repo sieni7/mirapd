@@ -152,6 +152,7 @@
   });
 
   document.getElementById("share-scripture").addEventListener("click", async () => {
+    scriptureStatus.textContent = "";
     if (navigator.share) {
       try {
         await navigator.share({ title: "Genèse 2:2 — MIRAPD", text: scriptureToShare });
@@ -189,6 +190,7 @@
     document.getElementById("share-whatsapp").href =
       `https://wa.me/?text=${encodeURIComponent("Découvre la vision MIRAPD pour 2027 : " + pageUrl)}`;
     document.getElementById("share-page").addEventListener("click", async () => {
+      shareStatus.textContent = "";
       if (navigator.share) {
         try {
           await navigator.share({
