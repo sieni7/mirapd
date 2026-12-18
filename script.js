@@ -20,6 +20,15 @@
   const communityTitle = document.getElementById("community-title");
   const communityDescription = document.getElementById("community-description");
   const whatsappLink = document.getElementById("whatsapp-contact");
+  const visionArtwork = document.querySelector('.vision-artwork');
+  const visionFallback = document.querySelector('.vision-fallback');
+  if (visionArtwork && visionFallback) {
+    visionArtwork.addEventListener('error', () => {
+      visionArtwork.hidden = true;
+      visionFallback.hidden = false;
+    }, { once: true });
+  }
+
   const config = window.MIRAPD_CONFIG || {};
   const demoNumber = config.whatsappNumber || "";
   const officialNumber = config.officialWhatsappNumber || "";
@@ -38,13 +47,13 @@
 
     if (!/^\d{8,15}$/.test(contactNumber)) return;
 
-    const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MI-RAP-D 2027.");
+    const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MIRAPD 2027.");
     whatsappLink.href = `https://wa.me/${contactNumber}?text=${message}`;
 
     if (isPostExpiry) {
       communityTitle.textContent = "Restons en contact";
-      communityDescription.textContent = "Une question sur la vision MI-RAP-D ? Contactez notre canal officiel.";
-      whatsappLink.textContent = "Contacter MI-RAP-D sur WhatsApp";
+      communityDescription.textContent = "Une question sur la vision MIRAPD ? Contactez notre canal officiel.";
+      whatsappLink.textContent = "Contacter MIRAPD sur WhatsApp";
     } else {
       communityTitle.textContent = "Contact WhatsApp — démonstration temporaire";
       communityDescription.textContent = "Ce numéro est utilisé uniquement pour cette démonstration et ne constitue pas un contact institutionnel permanent.";
@@ -136,7 +145,7 @@
   document.getElementById("share-scripture").addEventListener("click", async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Genèse 2:2 — MI-RAP-D", text: scriptureToShare });
+        await navigator.share({ title: "Genèse 2:2 — MIRAPD", text: scriptureToShare });
         scriptureStatus.textContent = "Partage lancé.";
       } catch (error) {
         if (error.name === "AbortError") return;
@@ -169,12 +178,12 @@
   if (pageUrl) {
     pageSharing.hidden = false;
     document.getElementById("share-whatsapp").href =
-      `https://wa.me/?text=${encodeURIComponent("Découvre la vision MI-RAP-D pour 2027 : " + pageUrl)}`;
+      `https://wa.me/?text=${encodeURIComponent("Découvre la vision MIRAPD pour 2027 : " + pageUrl)}`;
     document.getElementById("share-page").addEventListener("click", async () => {
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "MI-RAP-D | 2027, l'année des résultats hors normes",
+            title: "MIRAPD | 2027, l'année des résultats hors normes",
             text: "Réveiller pour mieux servir en Jésus-Christ.",
             url: pageUrl
           });
