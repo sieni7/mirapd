@@ -1,4 +1,4 @@
-# Prompt d'audit indépendant — Sprint 3 MI-RAP-D
+# Prompt d'audit indépendant — Sprint 3 MIRAPD
 
 Tu es un auditeur technique indépendant. Tu travailles en lecture seule sur la branche `dev_sprint_3` du dépôt `sieni7/mirapd`.
 
