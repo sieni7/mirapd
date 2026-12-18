@@ -349,3 +349,32 @@ h1, h2 em { color: var(--gold-light); }
 @media (max-width: 420px) {
   .progress-copy { font-size: 8px; letter-spacing: .08em; }
 }
+
+
+/* Sprint 3 — responsive guardrails for narrow screens and short viewports. */
+.page-shell, .site-header, .hero, .countdown-panel, .scripture-block,
+.share-panel, .community-panel, .site-footer { min-width: 0; }
+.hero, .countdown-panel, .scripture-block, .share-panel, .community-panel {
+  overflow-wrap: anywhere;
+}
+.countdown-panel { width: 100%; }
+.countdown { min-width: 0; }
+.time-unit { min-width: 0; }
+.scripture-actions > * { min-width: 0; }
+.action-button { overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .page-shell { padding-right: 16px; padding-left: 16px; }
+  .page-shell::before { inset: 8px; }
+  .hero { padding-top: 42px; padding-bottom: 38px; }
+  .countdown-panel { padding-right: 7px; padding-left: 7px; }
+  .countdown { gap: 4px; }
+  .time-unit { padding-right: 2px; padding-left: 2px; }
+  .time-unit > span { font-size: clamp(23px, 7.2vw, 28px); }
+  .time-unit small { font-size: 6px; letter-spacing: .06em; }
+  .header-note { max-width: 100px; font-size: 7px; }
+  .scripture-block { padding-right: 12px; padding-left: 12px; }
+}
+@media (max-height: 700px) and (min-width: 561px) {
+  .hero { padding-top: 32px; padding-bottom: 28px; }
+  .countdown-panel { margin-top: 28px; }
+}
