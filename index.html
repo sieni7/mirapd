@@ -3,20 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081b3a">
-  <meta name="description" content="MI-RAP-D — 2027, l'année des résultats hors normes. Réveiller pour mieux servir en Jésus-Christ.">
+  <meta name="theme-color" content="#102B59">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="MIRAPD — 2027, l'année des résultats hors normes.">
   <link rel="canonical" href="https://mirapd.netlify.app">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mirapd.netlify.app">
-  <meta property="og:title" content="MI-RAP-D | 2027, l'année des résultats hors normes">
-  <meta property="og:description" content="Réveiller pour mieux servir en Jésus-Christ. Préparons-nous à une année de résultats hors normes.">
+  <meta property="og:title" content="MIRAPD | 2027, l'année des résultats hors normes">
+  <meta property="og:description" content="Préparons-nous à une année de résultats hors normes.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MI-RAP-D | 2027, l'année des résultats hors normes">
-  <meta name="twitter:description" content="Réveiller pour mieux servir en Jésus-Christ.">
-  <title>MI-RAP-D | 2027, l'année des résultats hors normes</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta name="twitter:title" content="MIRAPD | 2027, l'année des résultats hors normes">
+  <meta name="twitter:description" content="2027, l'année des résultats hors normes.">
+  <title>MIRAPD | 2027, l'année des résultats hors normes</title>
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
   <script src="script.js" defer></script>
@@ -28,19 +26,26 @@
     <div class="ambient ambient-two" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="wordmark" href="#main-title" aria-label="MI-RAP-D, aller au début de la page">
+      <a class="wordmark" href="#main-title" aria-label="MIRAPD, aller au début de la page">
         <span class="wordmark-symbol">M</span>
-        <span class="wordmark-name">MI-RAP-D</span>
+        <span class="wordmark-name">MIRAPD</span>
       </a>
       <span class="header-note">VISION PROPHÉTIQUE · 2027</span>
     </header>
 
     <section class="hero" aria-labelledby="main-title">
       <p class="eyebrow"><span></span> UNE NOUVELLE SAISON</p>
-      <h1 id="main-title">2027</h1>
-      <div class="gold-rule" aria-hidden="true"><span></span></div>
-      <h2>L'année des<br><em>résultats hors normes</em></h2>
-      <p class="mission">RÉVEILLER POUR MIEUX SERVIR<br>EN JÉSUS-CHRIST</p>
+      <h1 id="main-title" class="vision-title">
+        <img
+          class="vision-artwork"
+          src="assets/images/vision-2027.png"
+          width="1672"
+          height="941"
+          alt="2027 — L'année des résultats hors normes"
+          fetchpriority="high"
+          decoding="async">
+        <span class="vision-fallback" hidden>2027<br><small>L’ANNÉE DES RÉSULTATS HORS NORMES</small></span>
+      </h1>
 
       <section class="countdown-panel" aria-label="Compte à rebours avant le 1er janvier 2027 à minuit">
         <p class="countdown-heading" id="countdown-label">LE GRAND JOUR APPROCHE</p>
@@ -52,6 +57,15 @@
           <div class="time-unit"><span id="minutes">--</span><small>MINUTES</small></div>
           <span class="time-separator">:</span>
           <div class="time-unit"><span id="seconds">--</span><small>SECONDES</small></div>
+        </div>
+        <div class="annual-progress" id="annual-progress">
+          <div class="progress-copy">
+            <span>CHEMIN PARCOURU EN 2026</span>
+            <span id="progress-value">-- %</span>
+          </div>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-label="Progression de l'année 2026" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
         </div>
         <p class="target-date">01 JANVIER 2027 <span>·</span> 00H00 (UTC)</p>
       </section>
@@ -74,14 +88,14 @@
 
       <section class="community-panel" id="community" aria-labelledby="community-title" hidden>
         <h2 id="community-title">Restons en contact</h2>
-        <p id="community-description">Une question sur la vision MI-RAP-D ?</p>
+        <p id="community-description">Une question sur la vision MIRAPD ?</p>
         <a class="action-button whatsapp-link" id="whatsapp-contact" href="#" target="_blank" rel="noopener noreferrer">Nous contacter sur WhatsApp</a>
       </section>
     </section>
 
     <footer class="site-footer">
       <p>Préparons nos cœurs à accueillir ce que Dieu a en réserve.</p>
-      <span>© <span id="year">2026</span> MI-RAP-D</span>
+      <span>© <span id="year">2026</span> MIRAPD</span>
     </footer>
   </main>
 </body>

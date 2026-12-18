@@ -1,5 +1,6 @@
 (() => {
   const target = new Date("2027-01-01T00:00:00+00:00").getTime();
+  const periodStart = new Date("2026-01-01T00:00:00+00:00").getTime();
   const fields = {
     days: document.getElementById("days"),
     hours: document.getElementById("hours"),
@@ -8,6 +9,9 @@
   };
   const label = document.getElementById("countdown-label");
   const countdown = document.getElementById("countdown");
+  const progressTrack = document.getElementById("progress-track");
+  const progressFill = document.getElementById("progress-fill");
+  const progressValue = document.getElementById("progress-value");
   let timerId = null;
   let celebrationShown = false;
   const pad = value => String(value).padStart(2, "0");
@@ -16,6 +20,22 @@
   const communityTitle = document.getElementById("community-title");
   const communityDescription = document.getElementById("community-description");
   const whatsappLink = document.getElementById("whatsapp-contact");
+  const visionArtwork = document.querySelector('.vision-artwork');
+  const visionFallback = document.querySelector('.vision-fallback');
+  if (visionArtwork && visionFallback) {
+    const showVisionFallback = () => {
+      visionArtwork.hidden = true;
+      visionFallback.hidden = false;
+    };
+
+    visionArtwork.addEventListener('error', showVisionFallback, { once: true });
+
+    // L'image peut avoir échoué avant l'installation du gestionnaire d'événement.
+    if (visionArtwork.complete && visionArtwork.naturalWidth === 0) {
+      showVisionFallback();
+    }
+  }
+
   const config = window.MIRAPD_CONFIG || {};
   const demoNumber = config.whatsappNumber || "";
   const officialNumber = config.officialWhatsappNumber || "";
@@ -34,19 +54,29 @@
 
     if (!/^\d{8,15}$/.test(contactNumber)) return;
 
-    const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MI-RAP-D 2027.");
+    const message = encodeURIComponent("Bonjour, je souhaite en savoir plus sur la vision MIRAPD 2027.");
     whatsappLink.href = `https://wa.me/${contactNumber}?text=${message}`;
 
     if (isPostExpiry) {
       communityTitle.textContent = "Restons en contact";
-      communityDescription.textContent = "Une question sur la vision MI-RAP-D ? Contactez notre canal officiel.";
-      whatsappLink.textContent = "Contacter MI-RAP-D sur WhatsApp";
+      communityDescription.textContent = "Une question sur la vision MIRAPD ? Contactez notre canal officiel.";
+      whatsappLink.textContent = "Contacter MIRAPD sur WhatsApp";
     } else {
       communityTitle.textContent = "Contact WhatsApp — démonstration temporaire";
       communityDescription.textContent = "Ce numéro est utilisé uniquement pour cette démonstration et ne constitue pas un contact institutionnel permanent.";
       whatsappLink.textContent = "Contacter le numéro de démonstration";
     }
     communityPanel.hidden = false;
+  }
+
+  function updateAnnualProgress(now) {
+    const elapsed = Math.min(Math.max(now - periodStart, 0), target - periodStart);
+    const percentage = now >= target
+      ? 100
+      : Math.min(99, Math.floor((elapsed / (target - periodStart)) * 100));
+    progressFill.style.width = `${percentage}%`;
+    progressValue.textContent = `${percentage} %`;
+    progressTrack.setAttribute("aria-valuenow", String(percentage));
   }
 
   function showCelebration() {
@@ -64,8 +94,10 @@
   }
 
   function updateCountdown() {
-    const remaining = target - Date.now();
+    const now = Date.now();
+    const remaining = target - now;
     renderContact(remaining <= 0);
+    updateAnnualProgress(now);
 
     if (remaining <= 0) {
       showCelebration();
@@ -120,9 +152,10 @@
   });
 
   document.getElementById("share-scripture").addEventListener("click", async () => {
+    scriptureStatus.textContent = "";
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Genèse 2:2 — MI-RAP-D", text: scriptureToShare });
+        await navigator.share({ title: "Genèse 2:2 — MIRAPD", text: scriptureToShare });
         scriptureStatus.textContent = "Partage lancé.";
       } catch (error) {
         if (error.name === "AbortError") return;
@@ -155,12 +188,13 @@
   if (pageUrl) {
     pageSharing.hidden = false;
     document.getElementById("share-whatsapp").href =
-      `https://wa.me/?text=${encodeURIComponent("Découvre la vision MI-RAP-D pour 2027 : " + pageUrl)}`;
+      `https://wa.me/?text=${encodeURIComponent("Découvre la vision MIRAPD pour 2027 : " + pageUrl)}`;
     document.getElementById("share-page").addEventListener("click", async () => {
+      shareStatus.textContent = "";
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "MI-RAP-D | 2027, l'année des résultats hors normes",
+            title: "MIRAPD | 2027, l'année des résultats hors normes",
             text: "Réveiller pour mieux servir en Jésus-Christ.",
             url: pageUrl
           });
